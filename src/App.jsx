@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { Github, Linkedin, Mail, ExternalLink, Terminal, Cpu, Database, Server, ChevronDown, Download, Code, Brain, Zap, Layers, BookOpen, ArrowRight, GraduationCap, MapPin, Network, Workflow, Lock } from 'lucide-react';
+import { Github, Linkedin, Mail, ExternalLink, Terminal, Cpu, Database, Server, ChevronDown, Download, Code, Brain, Zap, Layers, BookOpen, ArrowRight, GraduationCap, MapPin, Network, Workflow, Lock, User, Briefcase, PenTool } from 'lucide-react';
 
 // --- Data ---
 
@@ -282,18 +282,18 @@ const Navbar = () => {
             <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-gray-200 safe-area-bottom">
                 <div className="flex justify-around items-center h-16 px-2">
                     {[
-                        { name: 'Why Me', icon: '💡', href: '#whyme' },
-                        { name: 'Work', icon: '🚀', href: '#work' },
-                        { name: 'Experience', icon: '💼', href: '#experience' },
-                        { name: 'Blog', icon: '📝', href: '#blog' },
-                        { name: 'Contact', icon: '📧', href: '#contact' }
+                        { name: 'Why Me', icon: <User size={20} />, href: '#whyme' },
+                        { name: 'Work', icon: <Code size={20} />, href: '#work' },
+                        { name: 'Exp', icon: <Briefcase size={20} />, href: '#experience' },
+                        { name: 'Blog', icon: <PenTool size={20} />, href: '#blog' },
+                        { name: 'Contact', icon: <Mail size={20} />, href: '#contact' }
                     ].map((item) => (
                         <a
                             key={item.name}
                             href={item.href}
-                            className="flex flex-col items-center gap-0.5 text-gray-600 hover:text-black transition-colors px-3 py-2"
+                            className="flex flex-col items-center justify-center gap-1 text-gray-400 hover:text-black hover:bg-gray-50 rounded-xl px-3 py-2 transition-all w-16"
                         >
-                            <span className="text-lg">{item.icon}</span>
+                            {item.icon}
                             <span className="text-[10px] font-medium">{item.name}</span>
                         </a>
                     ))}
