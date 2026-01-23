@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { Github, Linkedin, Mail, ExternalLink, Terminal, Cpu, Database, Server, ChevronDown, Download, Code, Brain, Zap, Layers, BookOpen, ArrowRight, GraduationCap, MapPin, Network, Workflow, Lock, User, Briefcase, PenTool } from 'lucide-react';
+import { Github, Linkedin, Mail, ExternalLink, Terminal, Cpu, Database, Server, ChevronDown, Download, Code, Brain, Zap, Layers, BookOpen, ArrowRight, GraduationCap, MapPin, Network, Workflow, Lock, User, Briefcase, PenTool, Moon, Sun } from 'lucide-react';
 
 // --- Data ---
 
@@ -170,12 +170,29 @@ const BLOG_POSTS = [
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const [isDark, setIsDark] = useState(false);
     const navItems = ['Why Me', 'Experience', 'Work', 'Blog', 'Contact'];
+
+    useEffect(() => {
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            setIsDark(true);
+        }
+    }, []);
+
+    useEffect(() => {
+        if (isDark) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    }, [isDark]);
+
+    const toggleTheme = () => setIsDark(!isDark);
 
     return (
         <>
             {/* Top Navbar */}
-            <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100">
+            <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-black/95 backdrop-blur-md border-b border-gray-100 dark:border-gray-800 transition-colors duration-300">
                 <div className="max-w-6xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
                     {/* Brand with Photo */}
                     <motion.a
@@ -187,16 +204,16 @@ const Navbar = () => {
                         <img
                             src={`${PERSONAL_DETAILS.github}.png`}
                             alt={PERSONAL_DETAILS.name}
-                            className="w-10 h-10 rounded-full object-cover border-2 border-gray-100"
+                            className="w-10 h-10 rounded-full object-cover border-2 border-gray-100 dark:border-gray-800"
                             onError={(e) => {
                                 e.currentTarget.src = "https://api.dicebear.com/7.x/avataaars/svg?seed=Felix";
                             }}
                         />
                         <div>
-                            <p className="font-bold text-gray-900 text-sm leading-tight">{PERSONAL_DETAILS.name}</p>
+                            <p className="font-bold text-gray-900 dark:text-white text-sm leading-tight">{PERSONAL_DETAILS.name}</p>
                             <div className="flex items-center gap-1.5">
-                                <span className="text-xs text-gray-500">AI Engineer</span>
-                                <span className="flex items-center gap-1 text-xs text-green-600 font-medium">
+                                <span className="text-xs text-gray-500 dark:text-gray-400">AI Engineer</span>
+                                <span className="flex items-center gap-1 text-xs text-green-600 dark:text-green-400 font-medium">
                                     <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
                                     Open to work
                                 </span>
@@ -204,8 +221,8 @@ const Navbar = () => {
                         </div>
                     </motion.a>
 
-                    {/* Desktop Nav */}
-                    <div className="hidden md:flex gap-6 text-sm font-medium text-gray-600">
+                    {/* Desktop Nav & Theme Toggle */}
+                    <div className="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600 dark:text-gray-300">
                         {navItems.map((item, i) => (
                             <motion.a
                                 key={item}
@@ -213,34 +230,51 @@ const Navbar = () => {
                                 initial={{ opacity: 0, y: -10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: i * 0.1 }}
-                                className="hover:text-black transition-colors"
+                                className="hover:text-black dark:hover:text-white transition-colors"
                             >
                                 {item}
                             </motion.a>
                         ))}
+                        <button
+                            onClick={toggleTheme}
+                            className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                            aria-label="Toggle theme"
+                        >
+                            {isDark ? <Sun size={20} /> : <Moon size={20} />}
+                        </button>
                     </div>
 
-                    {/* Mobile Hamburger Button */}
-                    <button
-                        onClick={() => setIsOpen(!isOpen)}
-                        className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
-                        aria-label="Toggle menu"
-                    >
-                        <div className="w-6 flex flex-col gap-1.5">
-                            <motion.span
-                                animate={{ rotate: isOpen ? 45 : 0, y: isOpen ? 8 : 0 }}
-                                className="block h-0.5 w-6 bg-black rounded-full origin-center"
-                            />
-                            <motion.span
-                                animate={{ opacity: isOpen ? 0 : 1 }}
-                                className="block h-0.5 w-6 bg-black rounded-full"
-                            />
-                            <motion.span
-                                animate={{ rotate: isOpen ? -45 : 0, y: isOpen ? -8 : 0 }}
-                                className="block h-0.5 w-6 bg-black rounded-full origin-center"
-                            />
-                        </div>
-                    </button>
+                    <div className="flex items-center gap-2 md:hidden">
+                        <button
+                            onClick={toggleTheme}
+                            className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                            aria-label="Toggle theme"
+                        >
+                            {isDark ? <Sun size={20} /> : <Moon size={20} />}
+                        </button>
+
+                        {/* Mobile Hamburger Button */}
+                        <button
+                            onClick={() => setIsOpen(!isOpen)}
+                            className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                            aria-label="Toggle menu"
+                        >
+                            <div className="w-6 flex flex-col gap-1.5">
+                                <motion.span
+                                    animate={{ rotate: isOpen ? 45 : 0, y: isOpen ? 8 : 0 }}
+                                    className="block h-0.5 w-6 bg-black dark:bg-white rounded-full origin-center"
+                                />
+                                <motion.span
+                                    animate={{ opacity: isOpen ? 0 : 1 }}
+                                    className="block h-0.5 w-6 bg-black dark:bg-white rounded-full"
+                                />
+                                <motion.span
+                                    animate={{ rotate: isOpen ? -45 : 0, y: isOpen ? -8 : 0 }}
+                                    className="block h-0.5 w-6 bg-black dark:bg-white rounded-full origin-center"
+                                />
+                            </div>
+                        </button>
+                    </div>
                 </div>
 
                 {/* Mobile Menu Overlay */}
@@ -250,7 +284,7 @@ const Navbar = () => {
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: 'auto' }}
                             exit={{ opacity: 0, height: 0 }}
-                            className="md:hidden bg-white border-t border-gray-100 overflow-hidden"
+                            className="md:hidden bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 overflow-hidden"
                         >
                             <div className="px-6 py-4 flex flex-col gap-4">
                                 {navItems.map((item, i) => (
@@ -261,7 +295,7 @@ const Navbar = () => {
                                         animate={{ opacity: 1, x: 0 }}
                                         transition={{ delay: i * 0.05 }}
                                         onClick={() => setIsOpen(false)}
-                                        className="text-lg font-medium text-gray-700 hover:text-black transition-colors py-2 border-b border-gray-100 last:border-0"
+                                        className="text-lg font-medium text-gray-700 dark:text-gray-200 hover:text-black dark:hover:text-white transition-colors py-2 border-b border-gray-100 dark:border-gray-800 last:border-0"
                                     >
                                         {item}
                                     </motion.a>
@@ -273,7 +307,7 @@ const Navbar = () => {
             </nav>
 
             {/* Mobile Bottom Nav */}
-            <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-gray-200 safe-area-bottom">
+            <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 dark:bg-black/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-800 safe-area-bottom">
                 <div className="flex justify-around items-center h-16 px-2">
                     {[
                         { name: 'Why Me', icon: <User size={20} />, href: '#whyme' },
@@ -308,13 +342,13 @@ const Hero = () => {
     return (
         <section className="min-h-screen pt-40 pb-32 px-6 relative overflow-hidden flex items-center">
             {/* Abstract Background Elements - Greyscale for monochrome theme */}
-            <motion.div style={{ y: y1 }} className="absolute top-20 right-[10%] w-96 h-96 bg-gray-100 rounded-full blur-3xl opacity-30 -z-10" />
-            <motion.div style={{ y: y2 }} className="absolute bottom-20 left-[10%] w-72 h-72 bg-gray-50 rounded-full blur-3xl opacity-30 -z-10" />
+            <motion.div style={{ y: y1 }} className="absolute top-20 right-[10%] w-96 h-96 bg-gray-100 dark:bg-gray-800 rounded-full blur-3xl opacity-30 -z-10" />
+            <motion.div style={{ y: y2 }} className="absolute bottom-20 left-[10%] w-72 h-72 bg-gray-50 dark:bg-gray-900 rounded-full blur-3xl opacity-30 -z-10" />
 
             {/* Content Section - Centered since image is removed */}
             <div className="w-full max-w-4xl mx-auto flex flex-col items-start justify-center">
 
-                <h1 className="text-5xl md:text-7xl font-bold tracking-tighter text-gray-900 mb-6 leading-[1.1]">
+                <h1 className="text-5xl md:text-7xl font-bold tracking-tighter text-gray-900 dark:text-white mb-6 leading-[1.1]">
                     {/* Staggered Text Reveal - Name */}
                     <div className="flex flex-wrap gap-x-3 gap-y-1">
                         {nameWords.map((word, i) => (
@@ -340,9 +374,9 @@ const Hero = () => {
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.6, duration: 0.8 }}
-                    className="text-xl md:text-3xl font-medium text-gray-700 mb-8 flex items-center gap-3"
+                    className="text-xl md:text-3xl font-medium text-gray-700 dark:text-gray-300 mb-8 flex items-center gap-3"
                 >
-                    <span className="w-10 h-1 bg-black rounded-full inline-block"></span>
+                    <span className="w-10 h-1 bg-black dark:bg-white rounded-full inline-block"></span>
                     {PERSONAL_DETAILS.role}
                 </motion.h2>
 
@@ -351,7 +385,7 @@ const Hero = () => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.8, duration: 0.8 }}
-                        className="text-lg md:text-xl text-gray-600 mb-6 leading-relaxed"
+                        className="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-6 leading-relaxed"
                     >
                         {PERSONAL_DETAILS.tagline}
                     </motion.p>
@@ -372,7 +406,7 @@ const Hero = () => {
                         transition={{ delay: 1 }}
                         className="flex flex-wrap gap-4"
                     >
-                        <a href="#work" className="bg-black text-white px-8 py-4 rounded-full font-medium hover:bg-gray-800 transition-all flex items-center gap-2 group">
+                        <a href="#work" className="bg-black dark:bg-white text-white dark:text-black px-8 py-4 rounded-full font-medium hover:bg-gray-800 dark:hover:bg-gray-200 transition-all flex items-center gap-2 group">
                             View Projects
                             <ChevronDown className="group-hover:translate-y-1 transition-transform" size={18} />
                         </a>
@@ -394,7 +428,7 @@ const Hero = () => {
 
 const ValueProp = () => {
     return (
-        <section id="whyme" className="py-32 bg-gray-50">
+        <section id="whyme" className="py-32 bg-gray-50 dark:bg-black">
             <div className="max-w-6xl mx-auto px-6">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -405,28 +439,28 @@ const ValueProp = () => {
                     {/* Narrative Side */}
                     <div>
                         <div className="flex items-center gap-2 mb-4">
-                            <div className="h-1 w-10 bg-black rounded-full" />
-                            <span className="text-sm font-bold uppercase tracking-widest text-gray-500">What I Actually Do</span>
+                            <div className="h-1 w-10 bg-black dark:bg-white rounded-full" />
+                            <span className="text-sm font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">What I Actually Do</span>
                         </div>
-                        <h2 className="text-3xl md:text-4xl font-bold mb-6 tracking-tighter leading-tight">
-                            I treat GenAI as a <span className="underline decoration-black decoration-4 underline-offset-4">systems engineering</span> problem.
+                        <h2 className="text-3xl md:text-4xl font-bold mb-6 tracking-tighter leading-tight dark:text-white">
+                            I treat GenAI as a <span className="underline decoration-black dark:decoration-white decoration-4 underline-offset-4">systems engineering</span> problem.
                         </h2>
-                        <p className="text-lg text-gray-600 leading-relaxed mb-8">
+                        <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
                             My focus is on making LLM-based applications deterministic, observable, and production-ready. I treat LLMs as unreliable dependencies and design systems that remain stable when they fail.
                         </p>
                     </div>
 
                     {/* AI Productivity Visual */}
-                    <div className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm relative overflow-hidden">
-                        <div className="absolute -top-4 -right-4 w-20 h-20 bg-gray-100 rounded-full blur-2xl -z-10" />
+                    <div className="bg-white dark:bg-gray-900 p-8 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm relative overflow-hidden">
+                        <div className="absolute -top-4 -right-4 w-20 h-20 bg-gray-100 dark:bg-gray-800 rounded-full blur-2xl -z-10" />
 
                         {/* AI Multiplier Animation Removed */}
 
 
                         {/* What I've Built Section */}
-                        <div className="border-t border-gray-100 pt-6">
-                            <h3 className="font-bold text-lg mb-6 flex items-center gap-2">
-                                <Zap className="text-black" size={20} />
+                        <div className="border-t border-gray-100 dark:border-gray-800 pt-6">
+                            <h3 className="font-bold text-lg mb-6 flex items-center gap-2 dark:text-white">
+                                <Zap className="text-black dark:text-white" size={20} />
                                 Over the last months, I’ve built:
                             </h3>
                             <ul className="space-y-4">
@@ -436,8 +470,8 @@ const ValueProp = () => {
                                     "RAG pipelines optimized for offline, privacy-critical environments",
                                     "Cache-aware architectures to reduce latency and hallucination"
                                 ].map((item, i) => (
-                                    <li key={i} className="flex items-start gap-3 text-gray-700">
-                                        <div className="mt-1.5 min-w-[6px] h-[6px] rounded-full bg-black" />
+                                    <li key={i} className="flex items-start gap-3 text-gray-700 dark:text-gray-300">
+                                        <div className="mt-1.5 min-w-[6px] h-[6px] rounded-full bg-black dark:bg-white" />
                                         <span className="leading-snug">{item}</span>
                                     </li>
                                 ))}
@@ -453,28 +487,28 @@ const ValueProp = () => {
 
 const Education = () => {
     return (
-        <section className="py-24 px-6 bg-white border-b border-gray-100">
+        <section className="py-24 px-6 bg-white dark:bg-black border-b border-gray-100 dark:border-gray-800">
             <div className="max-w-6xl mx-auto">
                 {/* Changed background from blue-50 to white, changed border to gray-200 */}
-                <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 p-8 bg-white rounded-2xl border border-gray-200 shadow-sm">
+                <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 p-8 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
                     <div className="flex items-start gap-4">
                         {/* Changed icon color to black */}
-                        <div className="bg-gray-50 p-3 rounded-xl shadow-sm text-black border border-gray-100">
+                        <div className="bg-gray-50 dark:bg-gray-800 p-3 rounded-xl shadow-sm text-black dark:text-white border border-gray-100 dark:border-gray-700">
                             <GraduationCap size={28} />
                         </div>
                         <div>
-                            <h3 className="text-xl font-bold text-gray-900 tracking-tight">{EDUCATION[0].degree}</h3>
-                            <p className="text-gray-600 font-medium flex items-center gap-2 mt-1">
+                            <h3 className="text-xl font-bold text-gray-900 dark:text-white tracking-tight">{EDUCATION[0].degree}</h3>
+                            <p className="text-gray-600 dark:text-gray-400 font-medium flex items-center gap-2 mt-1">
                                 {EDUCATION[0].institution}
                             </p>
-                            <div className="flex items-center gap-4 mt-2 text-sm text-gray-500">
+                            <div className="flex items-center gap-4 mt-2 text-sm text-gray-500 dark:text-gray-500">
                                 <span className="flex items-center gap-1"><MapPin size={14} /> {EDUCATION[0].location}</span>
-                                <span className="bg-gray-50 px-2 py-0.5 rounded border border-gray-200">{EDUCATION[0].period}</span>
+                                <span className="bg-gray-50 dark:bg-gray-800 px-2 py-0.5 rounded border border-gray-200 dark:border-gray-700">{EDUCATION[0].period}</span>
                             </div>
                         </div>
                     </div>
                     <div className="text-right">
-                        <span className="inline-block bg-black text-white px-4 py-2 rounded-full text-sm font-semibold">
+                        <span className="inline-block bg-black dark:bg-white text-white dark:text-black px-4 py-2 rounded-full text-sm font-semibold">
                             {EDUCATION[0].status}
                         </span>
                     </div>
@@ -494,8 +528,8 @@ const Experience = () => {
                     viewport={{ once: true }}
                     className="mb-16"
                 >
-                    <h2 className="text-4xl font-bold mb-4 tracking-tighter">Experience</h2>
-                    <div className="h-1 w-20 bg-black rounded-full" />
+                    <h2 className="text-4xl font-bold mb-4 tracking-tighter dark:text-white">Experience</h2>
+                    <div className="h-1 w-20 bg-black dark:bg-white rounded-full" />
                 </motion.div>
 
                 <div className="space-y-24">
@@ -506,9 +540,9 @@ const Experience = () => {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: i * 0.2 }}
-                            className="group relative pl-8 border-l-2 border-gray-200 hover:border-black transition-colors duration-500"
+                            className="group relative pl-8 border-l-2 border-gray-200 dark:border-gray-800 hover:border-black dark:hover:border-white transition-colors duration-500"
                         >
-                            <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-2 border-gray-300 group-hover:border-black group-hover:scale-125 transition-all duration-300" />
+                            <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white dark:bg-gray-900 border-2 border-gray-300 dark:border-gray-700 group-hover:border-black dark:group-hover:border-white group-hover:scale-125 transition-all duration-300" />
 
                             <div className="flex flex-col md:flex-row md:items-center justify-between mb-2">
                                 <div className="flex items-center gap-3">
@@ -517,25 +551,25 @@ const Experience = () => {
                                             <img
                                                 src={exp.logo}
                                                 alt={`${exp.company} logo`}
-                                                className="w-10 h-10 rounded-lg object-contain bg-white border border-gray-100 p-1 hover:border-black transition-colors"
+                                                className="w-10 h-10 rounded-lg object-contain bg-white border border-gray-100 dark:border-gray-800 p-1 hover:border-black dark:hover:border-white transition-colors"
                                                 onError={(e) => {
                                                     e.currentTarget.style.display = 'none';
                                                 }}
                                             />
                                         </a>
                                     )}
-                                    <h3 className="text-2xl font-bold group-hover:text-black transition-colors tracking-tight">{exp.company}</h3>
+                                    <h3 className="text-2xl font-bold group-hover:text-black dark:group-hover:text-white dark:text-gray-200 transition-colors tracking-tight">{exp.company}</h3>
                                 </div>
-                                <span className="text-sm font-medium text-gray-400 bg-gray-50 px-3 py-1 rounded-full border border-gray-100 mt-2 md:mt-0">{exp.period}</span>
+                                <span className="text-sm font-medium text-gray-400 dark:text-gray-500 bg-gray-50 dark:bg-gray-900 px-3 py-1 rounded-full border border-gray-100 dark:border-gray-800 mt-2 md:mt-0">{exp.period}</span>
                             </div>
 
-                            <h4 className="text-lg font-medium text-gray-700 mb-4">{exp.role}</h4>
+                            <h4 className="text-lg font-medium text-gray-700 dark:text-gray-300 mb-4">{exp.role}</h4>
 
 
                             <ul className="space-y-2 mb-6">
                                 {exp.achievements.map((item, j) => (
-                                    <li key={j} className="text-gray-600 flex items-start gap-2 text-sm leading-relaxed">
-                                        <span className="mt-1.5 w-1.5 h-1.5 bg-black rounded-full shrink-0" />
+                                    <li key={j} className="text-gray-600 dark:text-gray-400 flex items-start gap-2 text-sm leading-relaxed">
+                                        <span className="mt-1.5 w-1.5 h-1.5 bg-black dark:bg-white rounded-full shrink-0" />
                                         {item}
                                     </li>
                                 ))}
@@ -543,7 +577,7 @@ const Experience = () => {
 
                             <div className="flex flex-wrap gap-2">
                                 {exp.tech.map((t, k) => (
-                                    <span key={k} className="text-xs font-semibold text-gray-500 bg-gray-100 px-2 py-1 rounded">
+                                    <span key={k} className="text-xs font-semibold text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">
                                         {t}
                                     </span>
                                 ))}
@@ -558,7 +592,7 @@ const Experience = () => {
 
 const Projects = () => {
     return (
-        <section id="work" className="py-40 px-6 bg-white overflow-hidden">
+        <section id="work" className="py-40 px-6 bg-white dark:bg-black overflow-hidden">
             <div className="max-w-6xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0 }}
@@ -567,8 +601,8 @@ const Projects = () => {
                     className="mb-20 flex justify-between items-end"
                 >
                     <div>
-                        <h2 className="text-4xl font-bold mb-4 tracking-tighter text-gray-900">Selected Projects</h2>
-                        <div className="h-1 w-20 bg-black rounded-full" />
+                        <h2 className="text-4xl font-bold mb-4 tracking-tighter text-gray-900 dark:text-white">Selected Projects</h2>
+                        <div className="h-1 w-20 bg-black dark:bg-white rounded-full" />
                     </div>
                 </motion.div>
 
@@ -580,7 +614,7 @@ const Projects = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: i * 0.1 }}
-                            className={`bg-white rounded-2xl overflow-hidden group border ${project.isFlagship ? 'border-black shadow-lg' : 'border-gray-200'} hover:shadow-xl transition-all duration-300`}
+                            className={`bg-white dark:bg-gray-900 rounded-2xl overflow-hidden group border ${project.isFlagship ? 'border-black dark:border-white shadow-lg' : 'border-gray-200 dark:border-gray-800'} hover:shadow-xl transition-all duration-300`}
                         >
                             <div className="grid md:grid-cols-3 gap-0">
                                 {/* Image Section */}
@@ -601,7 +635,7 @@ const Projects = () => {
                                     {/* Badges */}
                                     <div className="absolute top-4 left-4 flex flex-wrap gap-2">
                                         {project.isFlagship && (
-                                            <span className="bg-black text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                                            <span className="bg-black dark:bg-white text-white dark:text-black px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
                                                 ⭐ Flagship
                                             </span>
                                         )}
@@ -615,23 +649,23 @@ const Projects = () => {
                                 <div className="md:col-span-2 p-10 md:p-12">
                                     <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-4">
                                         <div>
-                                            <h3 className="text-2xl font-bold tracking-tight text-gray-900">{project.title}</h3>
-                                            <p className="text-sm text-gray-500 font-medium">{project.subtitle}</p>
+                                            <h3 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">{project.title}</h3>
+                                            <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">{project.subtitle}</p>
                                         </div>
-                                        <span className="text-black text-xs font-bold uppercase tracking-wider bg-gray-100 px-3 py-1.5 rounded-full shrink-0">
+                                        <span className="text-black dark:text-white text-xs font-bold uppercase tracking-wider bg-gray-100 dark:bg-gray-800 px-3 py-1.5 rounded-full shrink-0">
                                             {project.stats}
                                         </span>
                                     </div>
 
                                     {/* Impact Hook */}
-                                    <p className="text-gray-700 font-medium mb-4 leading-relaxed">
+                                    <p className="text-gray-700 dark:text-gray-300 font-medium mb-4 leading-relaxed">
                                         {project.impactHook}
                                     </p>
 
                                     {/* Problem Section */}
-                                    <div className="bg-gray-50 rounded-lg p-4 mb-4 border-l-4 border-gray-300">
-                                        <p className="text-sm text-gray-600">
-                                            <span className="font-semibold text-gray-800">Problem: </span>
+                                    <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 mb-4 border-l-4 border-gray-300 dark:border-gray-600">
+                                        <p className="text-sm text-gray-600 dark:text-gray-300">
+                                            <span className="font-semibold text-gray-800 dark:text-gray-100">Problem: </span>
                                             {project.problem}
                                         </p>
                                     </div>
@@ -641,8 +675,8 @@ const Projects = () => {
                                         <p className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">What I Built</p>
                                         <ul className="space-y-1.5">
                                             {project.points.slice(0, 4).map((point, j) => (
-                                                <li key={j} className="flex items-start gap-2 text-sm text-gray-600 leading-relaxed">
-                                                    <span className="mt-1.5 w-1.5 h-1.5 bg-black rounded-full shrink-0" />
+                                                <li key={j} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                                                    <span className="mt-1.5 w-1.5 h-1.5 bg-black dark:bg-white rounded-full shrink-0" />
                                                     {point}
                                                 </li>
                                             ))}
@@ -658,9 +692,9 @@ const Projects = () => {
                                     </div>
 
                                     {/* Tech Stack */}
-                                    <div className="flex flex-wrap gap-2 pt-4 border-t border-gray-100 mb-4">
+                                    <div className="flex flex-wrap gap-2 pt-4 border-t border-gray-100 dark:border-gray-800 mb-4">
                                         {project.tech.map((t, k) => (
-                                            <span key={k} className="text-xs text-gray-600 bg-gray-50 border border-gray-200 px-3 py-1 rounded-full font-medium">
+                                            <span key={k} className="text-xs text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-3 py-1 rounded-full font-medium">
                                                 {t}
                                             </span>
                                         ))}
@@ -669,12 +703,12 @@ const Projects = () => {
                                     {/* Links */}
                                     <div className="flex gap-4">
                                         {project.github && (
-                                            <a href={project.github} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-sm text-gray-700 hover:text-black transition-colors font-semibold">
+                                            <a href={project.github} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-sm text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors font-semibold">
                                                 <Github size={18} /> View Code
                                             </a>
                                         )}
                                         {project.demo && (
-                                            <a href={project.demo} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-sm text-gray-700 hover:text-black transition-colors font-semibold">
+                                            <a href={project.demo} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-sm text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors font-semibold">
                                                 <ExternalLink size={18} /> Live Demo
                                             </a>
                                         )}
@@ -692,7 +726,7 @@ const Projects = () => {
 
 const Skills = () => {
     return (
-        <section className="py-32 px-6 border-b border-gray-100 bg-gray-50/50">
+        <section className="py-32 px-6 border-b border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-black">
             <div className="max-w-6xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0 }}
@@ -700,8 +734,8 @@ const Skills = () => {
                     viewport={{ once: true }}
                     className="mb-16"
                 >
-                    <h2 className="text-4xl font-bold mb-4 tracking-tighter">Core Capabilities</h2>
-                    <div className="h-1 w-20 bg-black rounded-full" />
+                    <h2 className="text-4xl font-bold mb-4 tracking-tighter dark:text-white">Core Capabilities</h2>
+                    <div className="h-1 w-20 bg-black dark:bg-white rounded-full" />
                 </motion.div>
 
                 <div className="grid md:grid-cols-2 gap-12">
@@ -712,19 +746,19 @@ const Skills = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: i * 0.1 }}
-                            className="bg-white p-8 rounded-2xl border border-gray-200 hover:border-black transition-colors duration-300"
+                            className="bg-white dark:bg-gray-900 p-8 rounded-2xl border border-gray-200 dark:border-gray-800 hover:border-black dark:hover:border-white transition-colors duration-300"
                         >
-                            <h3 className="text-xl font-bold mb-6 flex items-center gap-3 tracking-tight text-black">
-                                {i === 0 && <Network className="text-black" size={24} />}
-                                {i === 1 && <Database className="text-black" size={24} />}
-                                {i === 2 && <Workflow className="text-black" size={24} />}
-                                {i === 3 && <Lock className="text-black" size={24} />}
+                            <h3 className="text-xl font-bold mb-6 flex items-center gap-3 tracking-tight text-black dark:text-white">
+                                {i === 0 && <Network className="text-black dark:text-white" size={24} />}
+                                {i === 1 && <Database className="text-black dark:text-white" size={24} />}
+                                {i === 2 && <Workflow className="text-black dark:text-white" size={24} />}
+                                {i === 3 && <Lock className="text-black dark:text-white" size={24} />}
                                 {category}
                             </h3>
                             <ul className="space-y-3">
                                 {items.map((skill, j) => (
-                                    <li key={j} className="flex items-start gap-3 text-gray-700 text-sm font-medium">
-                                        <div className="mt-1.5 w-1.5 h-1.5 bg-gray-400 rounded-full shrink-0" />
+                                    <li key={j} className="flex items-start gap-3 text-gray-700 dark:text-gray-300 text-sm font-medium">
+                                        <div className="mt-1.5 w-1.5 h-1.5 bg-gray-400 dark:bg-gray-600 rounded-full shrink-0" />
                                         {skill}
                                     </li>
                                 ))}
@@ -739,7 +773,7 @@ const Skills = () => {
 
 const Blog = () => {
     return (
-        <section id="blog" className="py-32 px-6 bg-gray-50">
+        <section id="blog" className="py-32 px-6 bg-gray-50 dark:bg-black">
             <div className="max-w-6xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0 }}
@@ -747,10 +781,10 @@ const Blog = () => {
                     viewport={{ once: true }}
                     className="mb-16"
                 >
-                    <h2 className="text-4xl font-bold mb-4 tracking-tighter flex items-center gap-3">
+                    <h2 className="text-4xl font-bold mb-4 tracking-tighter flex items-center gap-3 dark:text-white">
                         Blog & Articles
                     </h2>
-                    <div className="h-1 w-20 bg-black rounded-full" />
+                    <div className="h-1 w-20 bg-black dark:bg-white rounded-full" />
                 </motion.div>
 
                 <div className="grid md:grid-cols-2 gap-12">
@@ -762,21 +796,21 @@ const Blog = () => {
                             viewport={{ once: true }}
                             transition={{ delay: i * 0.2 }}
                             whileHover={{ y: -5 }}
-                            className="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg transition-all duration-300 group"
+                            className="bg-white dark:bg-gray-900 p-8 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm hover:shadow-lg transition-all duration-300 group"
                         >
                             <div className="flex items-center justify-between mb-4">
                                 {/* Changed pill from blue to gray/black */}
-                                <span className="bg-gray-100 text-black px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                                <span className="bg-gray-100 dark:bg-gray-800 text-black dark:text-gray-300 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
                                     {post.date}
                                 </span>
-                                <BookOpen size={20} className="text-gray-300 group-hover:text-black transition-colors" />
+                                <BookOpen size={20} className="text-gray-300 dark:text-gray-600 group-hover:text-black dark:group-hover:text-white transition-colors" />
                             </div>
 
-                            <h3 className="text-xl font-bold mb-3 tracking-tight group-hover:text-black transition-colors">
+                            <h3 className="text-xl font-bold mb-3 tracking-tight group-hover:text-black dark:group-hover:text-white dark:text-gray-200 transition-colors">
                                 {post.title}
                             </h3>
 
-                            <p className="text-gray-600 text-sm leading-relaxed mb-6">
+                            <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6">
                                 {post.description}
                             </p>
 
@@ -784,7 +818,7 @@ const Blog = () => {
                                 href={post.link}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-2 text-sm font-semibold text-gray-900 group-hover:text-black transition-colors"
+                                className="inline-flex items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white group-hover:text-black dark:group-hover:text-gray-300 transition-colors"
                             >
                                 Read on Medium <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                             </a>
@@ -797,12 +831,12 @@ const Blog = () => {
 };
 
 const Footer = () => (
-    <footer id="contact" className="py-32 bg-white">
+    <footer id="contact" className="py-32 bg-white dark:bg-black">
         <div className="max-w-6xl mx-auto px-6 text-center">
             <motion.h2
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                className="text-4xl md:text-5xl font-bold mb-8 tracking-tighter"
+                className="text-4xl md:text-5xl font-bold mb-8 tracking-tighter dark:text-white"
             >
                 Let's build reliable AI.
             </motion.h2>
@@ -811,13 +845,13 @@ const Footer = () => (
             </p>
 
             <div className="flex justify-center gap-6 mb-12">
-                <a href={PERSONAL_DETAILS.github} target="_blank" rel="noreferrer" className="p-4 bg-gray-50 rounded-full hover:bg-black hover:text-white transition-all duration-300">
+                <a href={PERSONAL_DETAILS.github} target="_blank" rel="noreferrer" className="p-4 bg-gray-50 dark:bg-gray-900 rounded-full hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black text-black dark:text-white transition-all duration-300">
                     <Github size={24} />
                 </a>
-                <a href={`mailto:${PERSONAL_DETAILS.email}`} className="p-4 bg-gray-50 rounded-full hover:bg-black hover:text-white transition-all duration-300">
+                <a href={`mailto:${PERSONAL_DETAILS.email}`} className="p-4 bg-gray-50 dark:bg-gray-900 rounded-full hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black text-black dark:text-white transition-all duration-300">
                     <Mail size={24} />
                 </a>
-                <a href={PERSONAL_DETAILS.linkedin} className="p-4 bg-gray-50 rounded-full hover:bg-black hover:text-white transition-all duration-300">
+                <a href={PERSONAL_DETAILS.linkedin} className="p-4 bg-gray-50 dark:bg-gray-900 rounded-full hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black text-black dark:text-white transition-all duration-300">
                     <Linkedin size={24} />
                 </a>
             </div>
@@ -831,7 +865,7 @@ const Footer = () => (
 
 export default function Portfolio() {
     return (
-        <div className="bg-white min-h-screen selection:bg-gray-200 selection:text-black pb-20 md:pb-0" style={{ fontFamily: "'Outfit', sans-serif" }}>
+        <div className="bg-white dark:bg-black min-h-screen selection:bg-gray-200 dark:selection:bg-gray-800 selection:text-black dark:selection:text-white pb-20 md:pb-0" style={{ fontFamily: "'Outfit', sans-serif" }}>
             {/* Inject Google Font */}
             <style dangerouslySetInnerHTML={{
                 __html: `
