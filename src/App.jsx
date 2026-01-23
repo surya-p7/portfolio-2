@@ -153,31 +153,93 @@ const BLOG_POSTS = [
 
 // --- Components ---
 
-const Navbar = () => (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-            <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                className="font-bold text-xl tracking-tighter">
-            </motion.div>
-            <div className="hidden md:flex gap-6 text-sm font-medium text-gray-600">
-                {['Why Me', 'Experience', 'Work', 'Blog', 'Contact'].map((item, i) => (
-                    <motion.a
-                        key={item}
-                        href={`#${item.toLowerCase().replace(' ', '')}`}
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: i * 0.1 }}
-                        className="hover:text-black transition-colors"
-                    >
-                        {item}
-                    </motion.a>
-                ))}
+const Navbar = () => {
+    const [isOpen, setIsOpen] = useState(false);
+    const navItems = ['Why Me', 'Experience', 'Work', 'Blog', 'Contact'];
+
+    return (
+        <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+            <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+                {/* Brand */}
+                <motion.a
+                    href="#"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    className="font-bold text-xl tracking-tighter text-black"
+                >
+                    SP
+                </motion.a>
+
+                {/* Desktop Nav */}
+                <div className="hidden md:flex gap-6 text-sm font-medium text-gray-600">
+                    {navItems.map((item, i) => (
+                        <motion.a
+                            key={item}
+                            href={`#${item.toLowerCase().replace(' ', '')}`}
+                            initial={{ opacity: 0, y: -10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: i * 0.1 }}
+                            className="hover:text-black transition-colors"
+                        >
+                            {item}
+                        </motion.a>
+                    ))}
+                </div>
+
+                {/* Mobile Hamburger Button */}
+                <button
+                    onClick={() => setIsOpen(!isOpen)}
+                    className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
+                    aria-label="Toggle menu"
+                >
+                    <div className="w-6 flex flex-col gap-1.5">
+                        <motion.span
+                            animate={{ rotate: isOpen ? 45 : 0, y: isOpen ? 8 : 0 }}
+                            className="block h-0.5 w-6 bg-black rounded-full origin-center"
+                        />
+                        <motion.span
+                            animate={{ opacity: isOpen ? 0 : 1 }}
+                            className="block h-0.5 w-6 bg-black rounded-full"
+                        />
+                        <motion.span
+                            animate={{ rotate: isOpen ? -45 : 0, y: isOpen ? -8 : 0 }}
+                            className="block h-0.5 w-6 bg-black rounded-full origin-center"
+                        />
+                    </div>
+                </button>
             </div>
-        </div>
-    </nav>
-);
+
+            {/* Mobile Menu Overlay */}
+            <AnimatePresence>
+                {isOpen && (
+                    <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        className="md:hidden bg-white border-t border-gray-100 overflow-hidden"
+                    >
+                        <div className="px-6 py-4 flex flex-col gap-4">
+                            {navItems.map((item, i) => (
+                                <motion.a
+                                    key={item}
+                                    href={`#${item.toLowerCase().replace(' ', '')}`}
+                                    initial={{ opacity: 0, x: -20 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ delay: i * 0.05 }}
+                                    onClick={() => setIsOpen(false)}
+                                    className="text-lg font-medium text-gray-700 hover:text-black transition-colors py-2 border-b border-gray-100 last:border-0"
+                                >
+                                    {item}
+                                </motion.a>
+                            ))}
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </nav>
+    );
+};
+
 
 const Hero = () => {
     const { scrollY } = useScroll();
