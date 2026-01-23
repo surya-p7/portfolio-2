@@ -308,7 +308,7 @@ const Hero = () => {
     const nameWords = PERSONAL_DETAILS.name.split(" ");
 
     return (
-        <section className="min-h-screen pt-32 pb-20 px-6 relative overflow-hidden flex items-center">
+        <section className="min-h-screen pt-40 pb-32 px-6 relative overflow-hidden flex items-center">
             {/* Abstract Background Elements - Greyscale for monochrome theme */}
             <motion.div style={{ y: y1 }} className="absolute top-20 right-[10%] w-96 h-96 bg-gray-100 rounded-full blur-3xl opacity-30 -z-10" />
             <motion.div style={{ y: y2 }} className="absolute bottom-20 left-[10%] w-72 h-72 bg-gray-50 rounded-full blur-3xl opacity-30 -z-10" />
@@ -396,7 +396,7 @@ const Hero = () => {
 
 const ValueProp = () => {
     return (
-        <section id="whyme" className="py-24 bg-gray-50">
+        <section id="whyme" className="py-32 bg-gray-50">
             <div className="max-w-6xl mx-auto px-6">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -455,7 +455,7 @@ const ValueProp = () => {
 
 const Education = () => {
     return (
-        <section className="py-10 px-6 bg-white border-b border-gray-100">
+        <section className="py-24 px-6 bg-white border-b border-gray-100">
             <div className="max-w-6xl mx-auto">
                 {/* Changed background from blue-50 to white, changed border to gray-200 */}
                 <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 p-8 bg-white rounded-2xl border border-gray-200 shadow-sm">
@@ -488,7 +488,7 @@ const Education = () => {
 
 const Experience = () => {
     return (
-        <section id="experience" className="py-32 px-6">
+        <section id="experience" className="py-40 px-6">
             <div className="max-w-6xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0 }}
@@ -500,7 +500,7 @@ const Experience = () => {
                     <div className="h-1 w-20 bg-black rounded-full" />
                 </motion.div>
 
-                <div className="space-y-12">
+                <div className="space-y-24">
                     {EXPERIENCE.map((exp, i) => (
                         <motion.div
                             key={i}
@@ -560,7 +560,7 @@ const Experience = () => {
 
 const Projects = () => {
     return (
-        <section id="work" className="py-32 px-6 bg-white overflow-hidden">
+        <section id="work" className="py-40 px-6 bg-white overflow-hidden">
             <div className="max-w-6xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0 }}
@@ -574,7 +574,7 @@ const Projects = () => {
                     </div>
                 </motion.div>
 
-                <div className="space-y-12">
+                <div className="space-y-32">
                     {PROJECTS.map((project, i) => (
                         <motion.div
                             key={i}
@@ -614,7 +614,7 @@ const Projects = () => {
                                 </div>
 
                                 {/* Content Section */}
-                                <div className="md:col-span-2 p-8">
+                                <div className="md:col-span-2 p-10 md:p-12">
                                     <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-4">
                                         <div>
                                             <h3 className="text-2xl font-bold tracking-tight text-gray-900">{project.title}</h3>
@@ -629,16 +629,6 @@ const Projects = () => {
                                     <p className="text-gray-700 font-medium mb-4 leading-relaxed">
                                         {project.impactHook}
                                     </p>
-
-                                    {/* Problem - Only for flagship */}
-                                    {project.isFlagship && (
-                                        <div className="bg-gray-50 rounded-lg p-4 mb-4 border-l-4 border-gray-300">
-                                            <p className="text-sm text-gray-600">
-                                                <span className="font-semibold text-gray-800">Problem: </span>
-                                                {project.problem}
-                                            </p>
-                                        </div>
-                                    )}
 
                                     {/* What I Built */}
                                     <div className="mb-4">
@@ -696,7 +686,7 @@ const Projects = () => {
 
 const Skills = () => {
     return (
-        <section className="py-24 px-6 border-b border-gray-100 bg-gray-50/50">
+        <section className="py-32 px-6 border-b border-gray-100 bg-gray-50/50">
             <div className="max-w-6xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0 }}
@@ -743,7 +733,7 @@ const Skills = () => {
 
 const Blog = () => {
     return (
-        <section id="blog" className="py-24 px-6 bg-gray-50">
+        <section id="blog" className="py-32 px-6 bg-gray-50">
             <div className="max-w-6xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0 }}
@@ -757,7 +747,7 @@ const Blog = () => {
                     <div className="h-1 w-20 bg-black rounded-full" />
                 </motion.div>
 
-                <div className="grid md:grid-cols-2 gap-8">
+                <div className="grid md:grid-cols-2 gap-12">
                     {BLOG_POSTS.map((post, i) => (
                         <motion.div
                             key={i}
@@ -801,7 +791,7 @@ const Blog = () => {
 };
 
 const Footer = () => (
-    <footer id="contact" className="py-20 bg-white">
+    <footer id="contact" className="py-32 bg-white">
         <div className="max-w-6xl mx-auto px-6 text-center">
             <motion.h2
                 initial={{ opacity: 0, y: 20 }}
