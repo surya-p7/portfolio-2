@@ -7,7 +7,7 @@ import { Github, Linkedin, Mail, ExternalLink, Terminal, Cpu, Database, Server, 
 const PERSONAL_DETAILS = {
     name: "Perumalla Surya Pranav",
     role: "AI Engineer | Building Reliable GenAI Systems, RAG Pipelines & LLM Orchestration",
-    tagline: "I design and ship production-ready GenAI systems — treating LLMs as unreliable dependencies and building guardrails with orchestration, retrieval, caching, and fallback logic.",
+    tagline: "I design and ship production-ready GenAI systems treating LLMs as unreliable dependencies and building guardrails with orchestration, retrieval, caching, and fallback logic.",
     credibilityLine: "Built multi-backend LLM orchestration engines, offline RAG systems, and agent-driven academic platforms used in real workflows.",
     location: "Hyderabad, India",
     email: "suryapranavperumalla@gmail.com",
@@ -63,7 +63,7 @@ const PROJECTS = [
         subtitle: "LLM Orchestration Engine for Reliable GenAI Systems",
         category: "LLM Orchestration",
         impactHook: "A production-focused LLM orchestration engine that enables deterministic behavior across multiple providers using reverse prompting, dynamic prompt construction, and automatic fallback.",
-        problem: "Modern LLM applications are brittle — responses vary across providers, failures are silent, and hallucinations are hard to control in production.",
+        problem: "Modern LLM applications are brittle, responses vary across providers, failures are silent, and hallucinations are hard to control in production.",
         points: [
             "Designed an orchestration layer that treats LLMs as unreliable external services",
             "Implemented reverse prompting and dynamic prompt assembly to maintain output consistency",
@@ -166,7 +166,7 @@ const BLOG_POSTS = [
     },
     {
         title: "From Machine Learning to MLOps: The Evolution of AI Engineering",
-        description: "A deep dive into the journey of machine learning into production-ready systems. Covers the challenges of scaling ML, the birth of MLOps, and best practices for CI/CD, monitoring, and automation in ML pipelines—making AI not just experimental, but truly enterprise-ready.",
+        description: "A deep dive into the journey of machine learning into production-ready systems. Covers the challenges of scaling ML, the birth of MLOps, and best practices for CI/CD, monitoring, and automation in ML pipelines making AI not just experimental, but truly enterprise-ready.",
         link: "https://medium.com/@suryapranavperumalla/from-machine-learning-to-mlops-the-evolution-of-ai-engineering-8a8450d11895",
         date: "Guide"
     }
@@ -533,22 +533,14 @@ const ValueProp = () => {
                             </div>
 
                             {/* Headline */}
-                            <motion.p
-                                initial={{ opacity: 0, y: 10 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: 1.2 }}
-                                className="text-center text-xl font-bold text-gray-900 mb-10"
-                            >
-                                I deliver <span className="text-green-600">4x output</span> using AI-powered workflows
-                            </motion.p>
+                            {/* Headline removed as per user request */}
                         </div>
 
                         {/* What I've Built Section */}
                         <div className="border-t border-gray-100 pt-8">
-                            <h3 className="font-bold text-sm mb-5 flex items-center gap-2 text-gray-500 uppercase tracking-wider">
-                                <Zap className="text-black" size={16} fill="currentColor" />
-                                What I've built:
+                            <h3 className="font-bold text-lg mb-5 flex items-center gap-2 text-black">
+                                <Zap className="text-black" size={20} fill="currentColor" />
+                                Over the last months, I’ve built:
                             </h3>
                             <ul className="space-y-4">
                                 {[
