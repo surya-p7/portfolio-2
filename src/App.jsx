@@ -317,47 +317,47 @@ const Hero = () => {
             <motion.div style={{ y: y1 }} className="absolute top-20 right-[10%] w-96 h-96 bg-gray-100 rounded-full blur-3xl opacity-30 -z-10" />
             <motion.div style={{ y: y2 }} className="absolute bottom-20 left-[10%] w-72 h-72 bg-gray-50 rounded-full blur-3xl opacity-30 -z-10" />
 
-            <div className="max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center">
-                <div className="order-2 md:order-1">
+            {/* Content Section - Centered since image is removed */}
+            <div className="w-full max-w-4xl mx-auto flex flex-col items-start justify-center">
 
+                <h1 className="text-5xl md:text-7xl font-bold tracking-tighter text-gray-900 mb-6 leading-[1.1]">
+                    {/* Staggered Text Reveal - Name */}
+                    <div className="flex flex-wrap gap-x-3 gap-y-1">
+                        {nameWords.map((word, i) => (
+                            <motion.span
+                                key={i}
+                                initial={{ y: 100, opacity: 0, rotate: 5 }}
+                                animate={{ y: 0, opacity: 1, rotate: 0 }}
+                                transition={{
+                                    duration: 0.8,
+                                    delay: i * 0.1,
+                                    type: "spring",
+                                    stiffness: 100
+                                }}
+                                className="inline-block origin-bottom-left"
+                            >
+                                {word}
+                            </motion.span>
+                        ))}
+                    </div>
+                </h1>
 
-                    <h1 className="text-5xl md:text-7xl font-bold tracking-tighter text-gray-900 mb-6 leading-[1.1]">
-                        {/* Staggered Text Reveal - Name */}
-                        <div className="flex flex-wrap gap-x-3 gap-y-1">
-                            {nameWords.map((word, i) => (
-                                <motion.span
-                                    key={i}
-                                    initial={{ y: 100, opacity: 0, rotate: 5 }}
-                                    animate={{ y: 0, opacity: 1, rotate: 0 }}
-                                    transition={{
-                                        duration: 0.8,
-                                        delay: i * 0.1,
-                                        type: "spring",
-                                        stiffness: 100
-                                    }}
-                                    className="inline-block origin-bottom-left"
-                                >
-                                    {word}
-                                </motion.span>
-                            ))}
-                        </div>
-                    </h1>
+                <motion.h2
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.6, duration: 0.8 }}
+                    className="text-xl md:text-3xl font-medium text-gray-700 mb-8 flex items-center gap-3"
+                >
+                    <span className="w-10 h-1 bg-black rounded-full inline-block"></span>
+                    {PERSONAL_DETAILS.role}
+                </motion.h2>
 
-                    <motion.h2
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.6, duration: 0.8 }}
-                        className="text-xl md:text-2xl font-medium text-gray-700 mb-6 flex items-center gap-2"
-                    >
-                        <span className="w-8 h-1 bg-black rounded-full inline-block"></span>
-                        {PERSONAL_DETAILS.role}
-                    </motion.h2>
-
+                <div className="max-w-2xl">
                     <motion.p
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.8, duration: 0.8 }}
-                        className="text-lg text-gray-600 max-w-xl mb-4 leading-relaxed"
+                        className="text-lg md:text-xl text-gray-600 mb-6 leading-relaxed"
                     >
                         {PERSONAL_DETAILS.tagline}
                     </motion.p>
@@ -367,7 +367,7 @@ const Hero = () => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.9, duration: 0.8 }}
-                        className="text-sm text-gray-400 max-w-xl mb-10 leading-relaxed italic"
+                        className="text-sm md:text-base text-gray-400 mb-10 leading-relaxed italic"
                     >
                         {PERSONAL_DETAILS.credibilityLine}
                     </motion.p>
@@ -392,45 +392,9 @@ const Hero = () => {
                         </a>
                     </motion.div>
                 </div>
-
-                {/* Profile Photo Section */}
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.9, rotate: -5 }}
-                    animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                    transition={{ delay: 0.4, duration: 0.8 }}
-                    className="order-1 md:order-2 flex justify-center md:justify-end"
-                >
-                    <div className="relative w-64 h-64 md:w-80 md:h-80">
-                        <div className="absolute inset-0 bg-gray-100 rounded-full blur-2xl opacity-50 animate-pulse" />
-                        <div className="relative w-full h-full rounded-full border-4 border-white shadow-2xl overflow-hidden bg-gray-100">
-                            {/* Using GitHub Profile Image as a smart default */}
-                            <img
-                                src={`${PERSONAL_DETAILS.github}.png`}
-                                alt={PERSONAL_DETAILS.name}
-                                className="w-full h-full object-cover"
-                                onError={(e) => {
-                                    e.currentTarget.src = "https://api.dicebear.com/7.x/avataaars/svg?seed=Felix"; // Fallback avatar
-                                }}
-                            />
-                        </div>
-                        {/* Floating Badge */}
-                        <motion.div
-                            animate={{ y: [0, -10, 0] }}
-                            transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-                            className="absolute bottom-4 -left-4 bg-white/90 backdrop-blur-sm p-3 rounded-xl shadow-lg border border-gray-100 flex items-center gap-3"
-                        >
-                            <div className="bg-gray-100 p-2 rounded-full text-black">
-                                <Code size={20} />
-                            </div>
-                            <div className="text-sm">
-                                <p className="font-bold text-gray-800">Open for Work</p>
-                                <p className="text-xs text-gray-500">GenAI & Full Stack</p>
-                            </div>
-                        </motion.div>
-                    </div>
-                </motion.div>
             </div>
-        </section>
+
+        </section >
     );
 };
 
