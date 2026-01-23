@@ -463,36 +463,37 @@ const ValueProp = () => {
                         <div className="absolute -top-4 -right-4 w-20 h-20 bg-gray-100 rounded-full blur-2xl -z-10" />
 
                         {/* AI Multiplier Animation */}
-                        <div className="mb-8">
-                            <div className="flex items-center justify-center gap-4 mb-6">
+                        <div className="mb-0">
+                            {/* Top Row: Equation */}
+                            <div className="flex items-center justify-center gap-3 md:gap-4 mb-8">
                                 <motion.div
                                     initial={{ scale: 0.8, opacity: 0 }}
                                     whileInView={{ scale: 1, opacity: 1 }}
                                     viewport={{ once: true }}
-                                    className="flex flex-col items-center"
+                                    className="flex flex-col items-center gap-2"
                                 >
-                                    <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center text-white text-2xl font-bold">
+                                    <div className="w-14 h-14 md:w-16 md:h-16 bg-black rounded-full flex items-center justify-center text-white text-2xl font-bold font-mono">
                                         1
                                     </div>
-                                    <span className="text-xs font-medium text-gray-500 mt-2">Engineer</span>
+                                    <span className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Engineer</span>
                                 </motion.div>
 
                                 <motion.div
-                                    initial={{ scale: 0, rotate: -180 }}
+                                    initial={{ scale: 0, rotate: -15 }}
                                     whileInView={{ scale: 1, rotate: 0 }}
                                     viewport={{ once: true }}
-                                    transition={{ delay: 0.3 }}
-                                    className="text-3xl"
+                                    transition={{ delay: 0.2 }}
+                                    className="text-orange-400 text-3xl"
                                 >
-                                    ⚡
+                                    <Zap size={28} fill="currentColor" />
                                 </motion.div>
 
                                 <motion.div
                                     initial={{ scale: 0 }}
                                     whileInView={{ scale: 1 }}
                                     viewport={{ once: true }}
-                                    transition={{ delay: 0.5 }}
-                                    className="bg-gradient-to-r from-gray-800 to-black px-4 py-2 rounded-full text-white font-bold text-xl"
+                                    transition={{ delay: 0.4 }}
+                                    className="bg-black px-5 py-2.5 rounded-full text-white font-bold text-lg border-2 border-transparent"
                                 >
                                     + AI
                                 </motion.div>
@@ -501,8 +502,8 @@ const ValueProp = () => {
                                     initial={{ opacity: 0 }}
                                     whileInView={{ opacity: 1 }}
                                     viewport={{ once: true }}
-                                    transition={{ delay: 0.7 }}
-                                    className="text-2xl font-bold text-gray-400"
+                                    transition={{ delay: 0.5 }}
+                                    className="text-3xl font-bold text-gray-300 mx-1"
                                 >
                                     =
                                 </motion.span>
@@ -511,49 +512,53 @@ const ValueProp = () => {
                                     initial={{ scale: 0.8, opacity: 0 }}
                                     whileInView={{ scale: 1, opacity: 1 }}
                                     viewport={{ once: true }}
-                                    transition={{ delay: 0.9 }}
-                                    className="flex items-center gap-1"
+                                    transition={{ delay: 0.6 }}
+                                    className="flex items-center gap-1.5"
                                 >
                                     {[1, 2, 3, 4].map((n, i) => (
                                         <motion.div
                                             key={n}
-                                            initial={{ y: 20, opacity: 0 }}
-                                            whileInView={{ y: 0, opacity: 1 }}
+                                            initial={{ scale: 0, opacity: 0 }}
+                                            whileInView={{ scale: 1, opacity: 1 }}
                                             viewport={{ once: true }}
-                                            transition={{ delay: 1 + i * 0.1 }}
-                                            className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white text-sm font-bold shadow-lg"
+                                            transition={{ delay: 0.8 + i * 0.1, type: "spring", stiffness: 200 }}
+                                            className="w-9 h-9 md:w-10 md:h-10 bg-green-500 rounded-full flex items-center justify-center text-white shadow-sm"
                                         >
-                                            ✓
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                                                <polyline points="20 6 9 17 4 12"></polyline>
+                                            </svg>
                                         </motion.div>
                                     ))}
                                 </motion.div>
                             </div>
 
+                            {/* Headline */}
                             <motion.p
-                                initial={{ opacity: 0 }}
-                                whileInView={{ opacity: 1 }}
+                                initial={{ opacity: 0, y: 10 }}
+                                whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
-                                transition={{ delay: 1.4 }}
-                                className="text-center text-lg font-bold text-gray-800"
+                                transition={{ delay: 1.2 }}
+                                className="text-center text-xl font-bold text-gray-900 mb-10"
                             >
                                 I deliver <span className="text-green-600">4x output</span> using AI-powered workflows
                             </motion.p>
                         </div>
 
-                        <div className="border-t border-gray-100 pt-6">
-                            <h3 className="font-bold text-sm mb-4 flex items-center gap-2 text-gray-500 uppercase tracking-wider">
-                                <Zap className="text-black" size={16} />
+                        {/* What I've Built Section */}
+                        <div className="border-t border-gray-100 pt-8">
+                            <h3 className="font-bold text-sm mb-5 flex items-center gap-2 text-gray-500 uppercase tracking-wider">
+                                <Zap className="text-black" size={16} fill="currentColor" />
                                 What I've built:
                             </h3>
-                            <ul className="space-y-3">
+                            <ul className="space-y-4">
                                 {[
                                     "LLM orchestration with auto-fallback",
                                     "Multi-agent academic systems",
                                     "Offline RAG for enterprise",
                                     "Cache-aware AI architectures"
                                 ].map((item, i) => (
-                                    <li key={i} className="flex items-start gap-3 text-gray-700 text-sm">
-                                        <div className="mt-1 min-w-[6px] h-[6px] rounded-full bg-black" />
+                                    <li key={i} className="flex items-start gap-3 text-gray-700 font-medium">
+                                        <div className="mt-2 w-1.5 h-1.5 rounded-full bg-black shrink-0" />
                                         <span className="leading-snug">{item}</span>
                                     </li>
                                 ))}
