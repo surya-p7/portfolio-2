@@ -660,7 +660,7 @@ const Projects = () => {
                                     {/* Tech Stack */}
                                     <div className="flex flex-wrap gap-2 pt-4 border-t border-gray-100 mb-4">
                                         {project.tech.map((t, k) => (
-                                            <span key={k} className="text-xs text-gray-600 bg-gray-50 border border-gray-200 px-2 py-1 rounded font-medium">
+                                            <span key={k} className="text-xs text-gray-600 bg-gray-50 border border-gray-200 px-3 py-1 rounded-full font-medium">
                                                 {t}
                                             </span>
                                         ))}
