@@ -75,7 +75,7 @@ const PROJECTS = [
         stats: "Multi-Backend",
         tech: ["Python", "FAISS", "sentence-transformers", "Gemini", "OpenAI", "Ollama", "Docker", "CI"],
         color: "from-gray-800 to-black",
-        image: "/promptforge.png",
+        image: "/promptf.png",
         github: "https://github.com/surya-p7/PromptForge",
         demo: null,
         isFlagship: true
@@ -98,6 +98,7 @@ const PROJECTS = [
         tech: ["Python", "IBM Granite", "Ollama", "FAISS", "PaddleOCR", "RAG"],
         color: "from-gray-700 to-gray-900",
         image: "/RFP.png",
+        imagePosition: "left",
         github: "https://github.com/surya-p7",
         demo: null,
         isFlagship: false
@@ -581,6 +582,7 @@ const Projects = () => {
                                             src={project.image}
                                             alt={project.title}
                                             className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500"
+                                            style={{ objectPosition: project.imagePosition || 'center' }}
                                         />
                                     ) : (
                                         <div className="absolute inset-0 flex items-center justify-center">
