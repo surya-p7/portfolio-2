@@ -247,7 +247,7 @@ const Navbar = () => {
                     <div className="flex items-center gap-2 md:hidden">
                         <button
                             onClick={toggleTheme}
-                            className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                            className="p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                             aria-label="Toggle theme"
                         >
                             {isDark ? <Sun size={20} /> : <Moon size={20} />}
@@ -319,7 +319,7 @@ const Navbar = () => {
                         <a
                             key={item.name}
                             href={item.href}
-                            className="flex flex-col items-center justify-center gap-1 text-gray-400 hover:text-black hover:bg-gray-50 rounded-xl px-3 py-2 transition-all w-16"
+                            className="flex flex-col items-center justify-center gap-1 text-gray-400 dark:text-gray-500 hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl px-3 py-2 transition-all w-16"
                         >
                             {item.icon}
                             <span className="text-[10px] font-medium">{item.name}</span>
