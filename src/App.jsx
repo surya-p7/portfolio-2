@@ -5,10 +5,9 @@ import { Github, Linkedin, Mail, ExternalLink, Terminal, Cpu, Database, Server, 
 // --- Data ---
 
 const PERSONAL_DETAILS = {
-    name: "Perumalla Surya Pranav",
+    name: "Surya Pranav Perumalla",
     role: "AI Engineer | Reliable GenAI Systems",
     tagline: "I build production-grade GenAI systems with orchestration, retrieval, and fallback.",
-    credibilityLine: "Built multi-backend LLM orchestration engines, offline RAG systems, and agent-driven academic platforms used in real workflows.",
     location: "Hyderabad, India",
     email: "suryapranavperumalla@gmail.com",
     phone: "+91 7780688133",
@@ -63,7 +62,6 @@ const PROJECTS = [
         subtitle: "LLM Orchestration Engine",
         category: "LLM Orchestration",
         impactHook: "A production-grade orchestration engine for deterministic multi-LLM systems.",
-        problem: "Modern LLM applications are brittle, responses vary across providers, failures are silent, and hallucinations are hard to control in production.",
         points: [
             "Designed an orchestration layer that treats LLMs as unreliable external services",
             "Implemented reverse prompting and dynamic prompt assembly to maintain output consistency",
@@ -85,7 +83,6 @@ const PROJECTS = [
         subtitle: "Offline RAG for Enterprise Documents",
         category: "Enterprise GenAI",
         impactHook: "An offline RAG system for privacy-critical enterprise documents.",
-        problem: "Enterprises handling sensitive RFPs cannot send documents to cloud-hosted LLM APIs, yet still need fast summarization and query-based exploration.",
         points: [
             "Designed a fully offline RAG pipeline using IBM Granite via Ollama",
             "Implemented structured document parsing with OCR for scanned PDFs",
@@ -108,7 +105,6 @@ const PROJECTS = [
         subtitle: "Vision-Language Inference System",
         category: "Full-Stack AI",
         impactHook: "A production-grade vision-language inference system.",
-        problem: "Most image captioning demos fail in real usage due to unstable APIs, poor deployment practices, and lack of observability.",
         points: [
             "Developed a FastAPI backend using Gemini Vision Pro",
             "Designed API-first architecture with environment isolation",
