@@ -194,7 +194,7 @@ const Navbar = () => {
                                 e.currentTarget.src = "https://api.dicebear.com/7.x/avataaars/svg?seed=Felix";
                             }}
                         />
-                        <div className="hidden sm:block">
+                        <div>
                             <p className="font-bold text-gray-900 text-sm leading-tight">{PERSONAL_DETAILS.name}</p>
                             <div className="flex items-center gap-1.5">
                                 <span className="text-xs text-gray-500">AI Engineer</span>
@@ -281,7 +281,7 @@ const Navbar = () => {
                         { name: 'Why Me', icon: <User size={20} />, href: '#whyme' },
                         { name: 'Work', icon: <Code size={20} />, href: '#work' },
                         { name: 'Exp', icon: <Briefcase size={20} />, href: '#experience' },
-                        { name: 'Blog', icon: <PenTool size={20} />, href: '#blog' },
+                        { name: 'Blog', icon: <BookOpen size={20} />, href: '#blog' },
                         { name: 'Contact', icon: <Mail size={20} />, href: '#contact' }
                     ].map((item) => (
                         <a
