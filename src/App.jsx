@@ -195,7 +195,7 @@ const Navbar = () => {
                             }}
                         />
                         <div className="hidden sm:block">
-                            <p className="font-bold text-gray-900 text-sm leading-tight">{PERSONAL_DETAILS.name.split(' ').slice(1).join(' ')}</p>
+                            <p className="font-bold text-gray-900 text-sm leading-tight">{PERSONAL_DETAILS.name}</p>
                             <div className="flex items-center gap-1.5">
                                 <span className="text-xs text-gray-500">AI Engineer</span>
                                 <span className="flex items-center gap-1 text-xs text-green-600 font-medium">
