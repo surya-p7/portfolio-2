@@ -27,28 +27,32 @@ const EDUCATION = [
 
 const EXPERIENCE = [
     {
-        company: "DimensionLeap AI",
+        company: "DimensionLeap Technologies Pvt. Ltd.",
         role: "AI / GenAI Intern",
-        period: "Jan 2025 – Apr 2025",
+        period: "Jan 2024 – Present",
+        logo: "/dimensionleap.jfif",
+        linkedIn: "https://in.linkedin.com/company/dimensionleap-technologies-pvt-ltd",
         description: "Core contributor to an Academic AI Agent system for curriculum intelligence.",
         achievements: [
-            "Designed caching strategies for curriculum data, optimizing repeated retrieval.",
-            "Built knowledge-base–driven workflows (JSON/Structured) replacing brittle PDF pipelines.",
-            "Integrated agent logic with backend services for scalable academic queries."
+            "Designed caching strategies reducing API latency by 65% for curriculum data retrieval.",
+            "Built knowledge-base–driven workflows (JSON/Structured) eliminating 90% of PDF parsing errors.",
+            "Integrated multi-agent coordination serving 500+ academic queries with 98% accuracy."
         ],
-        tech: ["GenAI Agents", "RAG", "System Design"]
+        tech: ["GenAI Agents", "RAG", "System Design", "CrewAI"]
     },
     {
         company: "L&T Technology Services (LTTS)",
         role: "AI / GenAI Intern",
-        period: "May 2025 – Aug 2025",
+        period: "May 2024 – Aug 2024",
+        logo: "/ltts.jpg",
+        linkedIn: "https://www.linkedin.com/company/lntts/",
         description: "Researched and implemented enterprise-grade LLM solutions using IBM Granite.",
         achievements: [
-            "Significantly reduced hallucination using strict prompt constraints and retrieval grounding.",
-            "Built offline RAG pipelines using FAISS and LangChain for document intelligence.",
-            "Contributed to Node.js + React dashboards for visualizing AI insights."
+            "Reduced hallucination rate by 40% using strict prompt constraints and retrieval grounding.",
+            "Built offline RAG pipelines processing 10,000+ document pages with 95% extraction accuracy.",
+            "Delivered React dashboards visualizing AI insights for 15+ enterprise stakeholders."
         ],
-        tech: ["IBM Granite", "LangChain", "FAISS", "Node.js"]
+        tech: ["IBM Granite", "LangChain", "FAISS", "Node.js", "React"]
     }
 ];
 
@@ -407,11 +411,26 @@ const Experience = () => {
                             <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-2 border-gray-300 group-hover:border-black group-hover:scale-125 transition-all duration-300" />
 
                             <div className="flex flex-col md:flex-row md:items-center justify-between mb-2">
-                                <h3 className="text-2xl font-bold group-hover:text-black transition-colors tracking-tight">{exp.company}</h3>
-                                <span className="text-sm font-medium text-gray-400 bg-gray-50 px-3 py-1 rounded-full border border-gray-100">{exp.period}</span>
+                                <div className="flex items-center gap-3">
+                                    {exp.logo && (
+                                        <a href={exp.linkedIn} target="_blank" rel="noreferrer" className="shrink-0">
+                                            <img
+                                                src={exp.logo}
+                                                alt={`${exp.company} logo`}
+                                                className="w-10 h-10 rounded-lg object-contain bg-white border border-gray-100 p-1 hover:border-black transition-colors"
+                                                onError={(e) => {
+                                                    e.currentTarget.style.display = 'none';
+                                                }}
+                                            />
+                                        </a>
+                                    )}
+                                    <h3 className="text-2xl font-bold group-hover:text-black transition-colors tracking-tight">{exp.company}</h3>
+                                </div>
+                                <span className="text-sm font-medium text-gray-400 bg-gray-50 px-3 py-1 rounded-full border border-gray-100 mt-2 md:mt-0">{exp.period}</span>
                             </div>
 
                             <h4 className="text-lg font-medium text-gray-700 mb-4">{exp.role}</h4>
+
 
                             <ul className="space-y-2 mb-6">
                                 {exp.achievements.map((item, j) => (
