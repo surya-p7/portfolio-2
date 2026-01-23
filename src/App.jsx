@@ -6,8 +6,9 @@ import { Github, Linkedin, Mail, ExternalLink, Terminal, Cpu, Database, Server, 
 
 const PERSONAL_DETAILS = {
     name: "Perumalla Surya Pranav",
-    role: "AI / ML Engineer & GenAI Practitioner",
-    tagline: "I build reliable, hallucination‑resistant GenAI systems that work in real production environments.",
+    role: "AI Engineer | Building Reliable GenAI Systems, RAG Pipelines & LLM Orchestration",
+    tagline: "I design and ship production-ready GenAI systems — treating LLMs as unreliable dependencies and building guardrails with orchestration, retrieval, caching, and fallback logic.",
+    credibilityLine: "Built multi-backend LLM orchestration engines, offline RAG systems, and agent-driven academic platforms used in real workflows.",
     location: "Hyderabad, India",
     email: "suryapranavperumalla@gmail.com",
     phone: "+91 7780688133",
@@ -59,49 +60,68 @@ const EXPERIENCE = [
 const PROJECTS = [
     {
         title: "PromptForge",
+        subtitle: "LLM Orchestration Engine for Reliable GenAI Systems",
         category: "LLM Orchestration",
+        impactHook: "A production-focused LLM orchestration engine that enables deterministic behavior across multiple providers using reverse prompting, dynamic prompt construction, and automatic fallback.",
+        problem: "Modern LLM applications are brittle — responses vary across providers, failures are silent, and hallucinations are hard to control in production.",
         points: [
-            "Designed an orchestration engine treating models as unreliable dependencies for deterministic behavior.",
-            "Implemented reverse prompting, dynamic prompt construction, and automatic fallback across Gemini, OpenAI, and Ollama.",
-            "Built a RAG-ready architecture with FAISS retrieval, Dockerized execution, and CI-ready setup for local/offline use."
+            "Designed an orchestration layer that treats LLMs as unreliable external services",
+            "Implemented reverse prompting and dynamic prompt assembly to maintain output consistency",
+            "Added automatic fallback across Gemini, OpenAI, Ollama, and mock backends",
+            "Built a RAG-ready retriever layer using FAISS and sentence-transformers",
+            "Dockerized the system with CI-ready workflows for local and offline execution"
         ],
+        outcome: "Enables teams to build GenAI systems that continue working even when models fail, drift, or return inconsistent outputs.",
         stats: "Multi-Backend",
-        tech: ["Python", "LLM Orchestration", "Gemini", "OpenAI", "Ollama", "Docker"],
-        // Keeping gradients subtle grayscale/black for strict theme
+        tech: ["Python", "FAISS", "sentence-transformers", "Gemini", "OpenAI", "Ollama", "Docker", "CI"],
         color: "from-gray-800 to-black",
         image: "/promptforge.png",
         github: "https://github.com/surya-p7/PromptForge",
-        demo: null
+        demo: null,
+        isFlagship: true
     },
     {
         title: "Offline RFP Analyzer",
+        subtitle: "Privacy-First RAG System for Confidential Documents",
         category: "Enterprise GenAI",
+        impactHook: "An offline, privacy-preserving RAG system for analyzing large RFP documents in air-gapped enterprise environments.",
+        problem: "Enterprises handling sensitive RFPs cannot send documents to cloud-hosted LLM APIs, yet still need fast summarization and query-based exploration.",
         points: [
-            "Built a privacy-first, offline RAG system for automated RFP analysis using IBM Granite LLM, FAISS, and OCR.",
-            "Enabled grounded summarization and query-based document exploration for large RFP documents in air-gapped environments.",
-            "Focused on hallucination mitigation via retrieval grounding and structured document processing."
+            "Designed a fully offline RAG pipeline using IBM Granite via Ollama",
+            "Implemented structured document parsing with OCR for scanned PDFs",
+            "Used FAISS for semantic retrieval with strict grounding",
+            "Enforced context-only answering to reduce hallucination",
+            "Optimized chunking and retrieval strategies for long documents"
         ],
-        stats: "Offline RAG System",
-        tech: ["Python", "IBM Granite", "Ollama", "FAISS", "PaddleOCR"],
+        outcome: "Reduced manual RFP review effort while maintaining data confidentiality and deterministic responses.",
+        stats: "Offline RAG",
+        tech: ["Python", "IBM Granite", "Ollama", "FAISS", "PaddleOCR", "RAG"],
         color: "from-gray-700 to-gray-900",
         image: "/RFP.png",
         github: "https://github.com/surya-p7",
-        demo: null
+        demo: null,
+        isFlagship: false
     },
     {
         title: "AI Image Caption Generator",
-        category: "Computer Vision",
+        subtitle: "Production-Ready Vision-Language App",
+        category: "Full-Stack AI",
+        impactHook: "A full-stack image captioning application delivering contextual, multilingual captions with a production-grade backend.",
+        problem: "Most image captioning demos fail in real usage due to unstable APIs, poor deployment practices, and lack of observability.",
         points: [
-            "Developed a full-stack image captioning service using Gemini Vision Pro for context-aware, multilingual captions.",
-            "Designed an API-first backend in Python with configurable model parameters and environment isolation.",
-            "Implemented Dockerized deployment and CI/CD workflows, prioritizing reliability over demo prototyping."
+            "Developed a FastAPI backend using Gemini Vision Pro",
+            "Designed API-first architecture with environment isolation",
+            "Implemented Dockerized deployment and CI/CD pipelines",
+            "Focused on reliability, uptime, and predictable inference behavior"
         ],
-        stats: "Production Deployment",
-        tech: ["FastAPI", "Gemini Vision Pro", "React", "CI/CD", "Docker"],
+        outcome: "Demonstrates end-to-end ownership: model integration, backend engineering, deployment, and frontend integration.",
+        stats: "Production-Ready",
+        tech: ["FastAPI", "Gemini Vision Pro", "React", "Docker", "CI/CD"],
         color: "from-gray-600 to-gray-800",
         image: "/AI_IMAGE_CAPTION.png",
         github: "https://github.com/surya-p7/image_caption_backup",
-        demo: null
+        demo: null,
+        isFlagship: false
     }
 ];
 
@@ -294,9 +314,19 @@ const Hero = () => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.8, duration: 0.8 }}
-                        className="text-lg text-gray-500 max-w-xl mb-10 leading-relaxed"
+                        className="text-lg text-gray-600 max-w-xl mb-4 leading-relaxed"
                     >
                         {PERSONAL_DETAILS.tagline}
+                    </motion.p>
+
+                    {/* Credibility Line */}
+                    <motion.p
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.9, duration: 0.8 }}
+                        className="text-sm text-gray-400 max-w-xl mb-10 leading-relaxed italic"
+                    >
+                        {PERSONAL_DETAILS.credibilityLine}
                     </motion.p>
 
                     <motion.div
@@ -309,13 +339,12 @@ const Hero = () => {
                             View Projects
                             <ChevronDown className="group-hover:translate-y-1 transition-transform" size={18} />
                         </a>
-                        {/* Functional Resume Button */}
                         <a
                             href="/resume.pdf"
                             download
                             className="bg-gray-100 text-black px-8 py-4 rounded-full font-medium hover:bg-gray-200 transition-all flex items-center gap-2"
                         >
-                            Download Resume
+                            Download CV
                             <Download size={18} />
                         </a>
                     </motion.div>
@@ -534,7 +563,7 @@ const Projects = () => {
                     </div>
                 </motion.div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
+                <div className="space-y-12">
                     {PROJECTS.map((project, i) => (
                         <motion.div
                             key={i}
@@ -542,71 +571,104 @@ const Projects = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: i * 0.1 }}
-                            whileHover={{ y: -10 }}
-                            className="bg-white rounded-2xl overflow-hidden group border border-gray-200 hover:border-black hover:shadow-xl transition-all duration-300"
+                            className={`bg-white rounded-2xl overflow-hidden group border ${project.isFlagship ? 'border-black shadow-lg' : 'border-gray-200'} hover:shadow-xl transition-all duration-300`}
                         >
-                            {/* Visual Placeholder - Monochrome Gradients or Image */}
-                            <div className={`h-48 bg-gradient-to-br ${project.color} relative overflow-hidden`}>
-                                {project.image ? (
-                                    <img
-                                        src={project.image}
-                                        alt={project.title}
-                                        className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500"
-                                    />
-                                ) : (
-                                    <>
-                                        <div className="absolute inset-0 bg-black/5" />
-                                        <motion.div
-                                            initial={{ opacity: 0.5, scale: 0.8 }}
-                                            whileHover={{ opacity: 1, scale: 1 }}
-                                            transition={{ duration: 0.4 }}
-                                            className="absolute inset-0 flex items-center justify-center"
-                                        >
+                            <div className="grid md:grid-cols-3 gap-0">
+                                {/* Image Section */}
+                                <div className={`h-64 md:h-auto bg-gradient-to-br ${project.color} relative overflow-hidden`}>
+                                    {project.image ? (
+                                        <img
+                                            src={project.image}
+                                            alt={project.title}
+                                            className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500"
+                                        />
+                                    ) : (
+                                        <div className="absolute inset-0 flex items-center justify-center">
                                             <Code className="text-white/90 w-16 h-16" />
-                                        </motion.div>
-                                    </>
-                                )}
+                                        </div>
+                                    )}
 
-                                <div className="absolute bottom-4 left-4 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-medium border border-white/20 text-white shadow-sm">
-                                    {project.category}
-                                </div>
-                            </div>
-
-                            <div className="p-8">
-                                <div className="flex justify-between items-start mb-4">
-                                    <h3 className="text-xl font-bold group-hover:text-black transition-colors tracking-tight text-gray-900">{project.title}</h3>
-                                    <span className="text-black text-xs font-bold uppercase tracking-wider bg-gray-100 px-2 py-1 rounded-full">{project.stats}</span>
-                                </div>
-
-                                <ul className="space-y-3 mb-6 min-h-[60px]">
-                                    {project.points.map((point, j) => (
-                                        <li key={j} className="flex items-start gap-2 text-sm text-gray-600 leading-relaxed">
-                                            <span className="mt-1.5 w-1.5 h-1.5 bg-black rounded-full shrink-0" />
-                                            {point}
-                                        </li>
-                                    ))}
-                                </ul>
-
-                                <div className="flex flex-wrap gap-2 pt-4 border-t border-gray-100 mb-6">
-                                    {project.tech.map((t, k) => (
-                                        <span key={k} className="text-xs text-gray-600 bg-gray-50 border border-gray-100 px-2 py-1 rounded font-medium">
-                                            {t}
+                                    {/* Badges */}
+                                    <div className="absolute top-4 left-4 flex flex-wrap gap-2">
+                                        {project.isFlagship && (
+                                            <span className="bg-black text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                                                ⭐ Flagship
+                                            </span>
+                                        )}
+                                        <span className="bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-medium border border-white/20 text-white">
+                                            {project.category}
                                         </span>
-                                    ))}
+                                    </div>
                                 </div>
 
-                                {/* Proof Hooks (GitHub/Demo) */}
-                                <div className="flex gap-4">
-                                    {project.github && (
-                                        <a href={project.github} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-sm text-gray-600 hover:text-black transition-colors font-medium">
-                                            <Github size={16} /> Code
-                                        </a>
-                                    )}
-                                    {project.demo && (
-                                        <a href={project.demo} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-sm text-gray-600 hover:text-black transition-colors font-medium">
-                                            <ExternalLink size={16} /> Live Demo
-                                        </a>
-                                    )}
+                                {/* Content Section */}
+                                <div className="md:col-span-2 p-8">
+                                    <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-4">
+                                        <div>
+                                            <h3 className="text-2xl font-bold tracking-tight text-gray-900">{project.title}</h3>
+                                            <p className="text-sm text-gray-500 font-medium">{project.subtitle}</p>
+                                        </div>
+                                        <span className="text-black text-xs font-bold uppercase tracking-wider bg-gray-100 px-3 py-1.5 rounded-full shrink-0">
+                                            {project.stats}
+                                        </span>
+                                    </div>
+
+                                    {/* Impact Hook */}
+                                    <p className="text-gray-700 font-medium mb-4 leading-relaxed">
+                                        {project.impactHook}
+                                    </p>
+
+                                    {/* Problem */}
+                                    <div className="bg-gray-50 rounded-lg p-4 mb-4 border-l-4 border-gray-300">
+                                        <p className="text-sm text-gray-600">
+                                            <span className="font-semibold text-gray-800">Problem: </span>
+                                            {project.problem}
+                                        </p>
+                                    </div>
+
+                                    {/* What I Built */}
+                                    <div className="mb-4">
+                                        <p className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">What I Built</p>
+                                        <ul className="space-y-1.5">
+                                            {project.points.slice(0, 4).map((point, j) => (
+                                                <li key={j} className="flex items-start gap-2 text-sm text-gray-600 leading-relaxed">
+                                                    <span className="mt-1.5 w-1.5 h-1.5 bg-black rounded-full shrink-0" />
+                                                    {point}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+
+                                    {/* Outcome */}
+                                    <div className="bg-green-50 rounded-lg p-4 mb-6 border-l-4 border-green-500">
+                                        <p className="text-sm text-green-800">
+                                            <span className="font-semibold">Outcome: </span>
+                                            {project.outcome}
+                                        </p>
+                                    </div>
+
+                                    {/* Tech Stack */}
+                                    <div className="flex flex-wrap gap-2 pt-4 border-t border-gray-100 mb-4">
+                                        {project.tech.map((t, k) => (
+                                            <span key={k} className="text-xs text-gray-600 bg-gray-50 border border-gray-200 px-2 py-1 rounded font-medium">
+                                                {t}
+                                            </span>
+                                        ))}
+                                    </div>
+
+                                    {/* Links */}
+                                    <div className="flex gap-4">
+                                        {project.github && (
+                                            <a href={project.github} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-sm text-gray-700 hover:text-black transition-colors font-semibold">
+                                                <Github size={18} /> View Code
+                                            </a>
+                                        )}
+                                        {project.demo && (
+                                            <a href={project.demo} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-sm text-gray-700 hover:text-black transition-colors font-semibold">
+                                                <ExternalLink size={18} /> Live Demo
+                                            </a>
+                                        )}
+                                    </div>
                                 </div>
                             </div>
                         </motion.div>
@@ -616,6 +678,7 @@ const Projects = () => {
         </section>
     );
 };
+
 
 const Skills = () => {
     return (
