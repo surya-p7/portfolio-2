@@ -62,12 +62,11 @@ const PROJECTS = [
         subtitle: "LLM Orchestration Engine",
         category: "LLM Orchestration",
         impactHook: "A production-grade orchestration engine for deterministic multi-LLM systems.",
+        problem: "LLM-based applications break in production due to inconsistent outputs, latency spikes, and provider failures.",
         points: [
-            "Designed an orchestration layer that treats LLMs as unreliable external services",
-            "Implemented reverse prompting and dynamic prompt assembly to maintain output consistency",
-            "Added automatic fallback across Gemini, OpenAI, Ollama, and mock backends",
-            "Built a RAG-ready retriever layer using FAISS and sentence-transformers",
-            "Dockerized the system with CI-ready workflows for local and offline execution"
+            "Orchestration layer treating LLMs as unreliable services",
+            "Dynamic routing with automatic fallback across providers",
+            "RAG-ready design with Docker and CI support"
         ],
         outcome: "Enables teams to build GenAI systems that continue working even when models fail, drift, or return inconsistent outputs.",
         stats: "Multi-Backend",
@@ -83,12 +82,11 @@ const PROJECTS = [
         subtitle: "Offline RAG for Enterprise Documents",
         category: "Enterprise GenAI",
         impactHook: "An offline RAG system for privacy-critical enterprise documents.",
+        problem: "Enterprises handling confidential RFPs cannot send documents to cloud LLMs but still need fast analysis.",
         points: [
-            "Designed a fully offline RAG pipeline using IBM Granite via Ollama",
-            "Implemented structured document parsing with OCR for scanned PDFs",
-            "Used FAISS for semantic retrieval with strict grounding",
-            "Enforced context-only answering to reduce hallucination",
-            "Optimized chunking and retrieval strategies for long documents"
+            "Fully offline RAG pipeline using IBM Granite",
+            "OCR + structured parsing for large PDFs",
+            "Context-only answering to reduce hallucinations"
         ],
         outcome: "Reduced manual RFP review effort while maintaining data confidentiality and deterministic responses.",
         stats: "Offline RAG",
@@ -105,11 +103,11 @@ const PROJECTS = [
         subtitle: "Vision-Language Inference System",
         category: "Full-Stack AI",
         impactHook: "A production-grade vision-language inference system.",
+        problem: "Most vision-language demos fail in real usage due to unstable APIs and poor deployment practices.",
         points: [
-            "Developed a FastAPI backend using Gemini Vision Pro",
-            "Designed API-first architecture with environment isolation",
-            "Implemented Dockerized deployment and CI/CD pipelines",
-            "Focused on reliability, uptime, and predictable inference behavior"
+            "Vision-language inference backend using Gemini",
+            "API-first service with FastAPI",
+            "Dockerized deployment with CI/CD"
         ],
         outcome: "Demonstrates end-to-end ownership: model integration, backend engineering, deployment, and frontend integration.",
         stats: "Production-Ready",
@@ -629,6 +627,14 @@ const Projects = () => {
                                     <p className="text-gray-700 font-medium mb-4 leading-relaxed">
                                         {project.impactHook}
                                     </p>
+
+                                    {/* Problem Section */}
+                                    <div className="bg-gray-50 rounded-lg p-4 mb-4 border-l-4 border-gray-300">
+                                        <p className="text-sm text-gray-600">
+                                            <span className="font-semibold text-gray-800">Problem: </span>
+                                            {project.problem}
+                                        </p>
+                                    </div>
 
                                     {/* What I Built */}
                                     <div className="mb-4">
