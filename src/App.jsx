@@ -179,85 +179,127 @@ const Navbar = () => {
     const navItems = ['Why Me', 'Experience', 'Work', 'Blog', 'Contact'];
 
     return (
-        <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
-            <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-                {/* Brand */}
-                <motion.a
-                    href="#"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    className="font-bold text-xl tracking-tighter text-black"
-                >
-                    SP
-                </motion.a>
+        <>
+            {/* Top Navbar */}
+            <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100">
+                <div className="max-w-6xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
+                    {/* Brand with Photo */}
+                    <motion.a
+                        href="#"
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        className="flex items-center gap-3"
+                    >
+                        <img
+                            src={`${PERSONAL_DETAILS.github}.png`}
+                            alt={PERSONAL_DETAILS.name}
+                            className="w-10 h-10 rounded-full object-cover border-2 border-gray-100"
+                            onError={(e) => {
+                                e.currentTarget.src = "https://api.dicebear.com/7.x/avataaars/svg?seed=Felix";
+                            }}
+                        />
+                        <div className="hidden sm:block">
+                            <p className="font-bold text-gray-900 text-sm leading-tight">{PERSONAL_DETAILS.name.split(' ').slice(1).join(' ')}</p>
+                            <div className="flex items-center gap-1.5">
+                                <span className="text-xs text-gray-500">AI Engineer</span>
+                                <span className="flex items-center gap-1 text-xs text-green-600 font-medium">
+                                    <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
+                                    Open to work
+                                </span>
+                            </div>
+                        </div>
+                    </motion.a>
 
-                {/* Desktop Nav */}
-                <div className="hidden md:flex gap-6 text-sm font-medium text-gray-600">
-                    {navItems.map((item, i) => (
-                        <motion.a
-                            key={item}
-                            href={`#${item.toLowerCase().replace(' ', '')}`}
-                            initial={{ opacity: 0, y: -10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: i * 0.1 }}
-                            className="hover:text-black transition-colors"
-                        >
-                            {item}
-                        </motion.a>
-                    ))}
+                    {/* Desktop Nav */}
+                    <div className="hidden md:flex gap-6 text-sm font-medium text-gray-600">
+                        {navItems.map((item, i) => (
+                            <motion.a
+                                key={item}
+                                href={`#${item.toLowerCase().replace(' ', '')}`}
+                                initial={{ opacity: 0, y: -10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: i * 0.1 }}
+                                className="hover:text-black transition-colors"
+                            >
+                                {item}
+                            </motion.a>
+                        ))}
+                    </div>
+
+                    {/* Mobile Hamburger Button */}
+                    <button
+                        onClick={() => setIsOpen(!isOpen)}
+                        className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
+                        aria-label="Toggle menu"
+                    >
+                        <div className="w-6 flex flex-col gap-1.5">
+                            <motion.span
+                                animate={{ rotate: isOpen ? 45 : 0, y: isOpen ? 8 : 0 }}
+                                className="block h-0.5 w-6 bg-black rounded-full origin-center"
+                            />
+                            <motion.span
+                                animate={{ opacity: isOpen ? 0 : 1 }}
+                                className="block h-0.5 w-6 bg-black rounded-full"
+                            />
+                            <motion.span
+                                animate={{ rotate: isOpen ? -45 : 0, y: isOpen ? -8 : 0 }}
+                                className="block h-0.5 w-6 bg-black rounded-full origin-center"
+                            />
+                        </div>
+                    </button>
                 </div>
 
-                {/* Mobile Hamburger Button */}
-                <button
-                    onClick={() => setIsOpen(!isOpen)}
-                    className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
-                    aria-label="Toggle menu"
-                >
-                    <div className="w-6 flex flex-col gap-1.5">
-                        <motion.span
-                            animate={{ rotate: isOpen ? 45 : 0, y: isOpen ? 8 : 0 }}
-                            className="block h-0.5 w-6 bg-black rounded-full origin-center"
-                        />
-                        <motion.span
-                            animate={{ opacity: isOpen ? 0 : 1 }}
-                            className="block h-0.5 w-6 bg-black rounded-full"
-                        />
-                        <motion.span
-                            animate={{ rotate: isOpen ? -45 : 0, y: isOpen ? -8 : 0 }}
-                            className="block h-0.5 w-6 bg-black rounded-full origin-center"
-                        />
-                    </div>
-                </button>
-            </div>
+                {/* Mobile Menu Overlay */}
+                <AnimatePresence>
+                    {isOpen && (
+                        <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            className="md:hidden bg-white border-t border-gray-100 overflow-hidden"
+                        >
+                            <div className="px-6 py-4 flex flex-col gap-4">
+                                {navItems.map((item, i) => (
+                                    <motion.a
+                                        key={item}
+                                        href={`#${item.toLowerCase().replace(' ', '')}`}
+                                        initial={{ opacity: 0, x: -20 }}
+                                        animate={{ opacity: 1, x: 0 }}
+                                        transition={{ delay: i * 0.05 }}
+                                        onClick={() => setIsOpen(false)}
+                                        className="text-lg font-medium text-gray-700 hover:text-black transition-colors py-2 border-b border-gray-100 last:border-0"
+                                    >
+                                        {item}
+                                    </motion.a>
+                                ))}
+                            </div>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+            </nav>
 
-            {/* Mobile Menu Overlay */}
-            <AnimatePresence>
-                {isOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden bg-white border-t border-gray-100 overflow-hidden"
-                    >
-                        <div className="px-6 py-4 flex flex-col gap-4">
-                            {navItems.map((item, i) => (
-                                <motion.a
-                                    key={item}
-                                    href={`#${item.toLowerCase().replace(' ', '')}`}
-                                    initial={{ opacity: 0, x: -20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: i * 0.05 }}
-                                    onClick={() => setIsOpen(false)}
-                                    className="text-lg font-medium text-gray-700 hover:text-black transition-colors py-2 border-b border-gray-100 last:border-0"
-                                >
-                                    {item}
-                                </motion.a>
-                            ))}
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </nav>
+            {/* Mobile Bottom Nav */}
+            <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-gray-200 safe-area-bottom">
+                <div className="flex justify-around items-center h-16 px-2">
+                    {[
+                        { name: 'Why Me', icon: '💡', href: '#whyme' },
+                        { name: 'Work', icon: '🚀', href: '#work' },
+                        { name: 'Experience', icon: '💼', href: '#experience' },
+                        { name: 'Blog', icon: '📝', href: '#blog' },
+                        { name: 'Contact', icon: '📧', href: '#contact' }
+                    ].map((item) => (
+                        <a
+                            key={item.name}
+                            href={item.href}
+                            className="flex flex-col items-center gap-0.5 text-gray-600 hover:text-black transition-colors px-3 py-2"
+                        >
+                            <span className="text-lg">{item.icon}</span>
+                            <span className="text-[10px] font-medium">{item.name}</span>
+                        </a>
+                    ))}
+                </div>
+            </nav>
+        </>
     );
 };
 
@@ -416,32 +458,114 @@ const ValueProp = () => {
                         </p>
                     </div>
 
-                    {/* Highlights Side */}
-                    <div className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm relative">
+                    {/* AI Productivity Visual */}
+                    <div className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm relative overflow-hidden">
                         <div className="absolute -top-4 -right-4 w-20 h-20 bg-gray-100 rounded-full blur-2xl -z-10" />
-                        <h3 className="font-bold text-lg mb-6 flex items-center gap-2">
-                            <Zap className="text-black" size={20} />
-                            Over the last months, I’ve built:
-                        </h3>
-                        <ul className="space-y-4">
-                            {[
-                                "LLM orchestration engines with dynamic prompting and auto-fallback",
-                                "Agent-based academic systems (Student, Teacher, Curriculum agents)",
-                                "RAG pipelines optimized for offline, privacy-critical environments",
-                                "Cache-aware architectures to reduce latency and hallucination"
-                            ].map((item, i) => (
-                                <li key={i} className="flex items-start gap-3 text-gray-700">
-                                    <div className="mt-1.5 min-w-[6px] h-[6px] rounded-full bg-black" />
-                                    <span className="leading-snug">{item}</span>
-                                </li>
-                            ))}
-                        </ul>
+
+                        {/* AI Multiplier Animation */}
+                        <div className="mb-8">
+                            <div className="flex items-center justify-center gap-4 mb-6">
+                                <motion.div
+                                    initial={{ scale: 0.8, opacity: 0 }}
+                                    whileInView={{ scale: 1, opacity: 1 }}
+                                    viewport={{ once: true }}
+                                    className="flex flex-col items-center"
+                                >
+                                    <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center text-white text-2xl font-bold">
+                                        1
+                                    </div>
+                                    <span className="text-xs font-medium text-gray-500 mt-2">Engineer</span>
+                                </motion.div>
+
+                                <motion.div
+                                    initial={{ scale: 0, rotate: -180 }}
+                                    whileInView={{ scale: 1, rotate: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: 0.3 }}
+                                    className="text-3xl"
+                                >
+                                    ⚡
+                                </motion.div>
+
+                                <motion.div
+                                    initial={{ scale: 0 }}
+                                    whileInView={{ scale: 1 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: 0.5 }}
+                                    className="bg-gradient-to-r from-gray-800 to-black px-4 py-2 rounded-full text-white font-bold text-xl"
+                                >
+                                    + AI
+                                </motion.div>
+
+                                <motion.span
+                                    initial={{ opacity: 0 }}
+                                    whileInView={{ opacity: 1 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: 0.7 }}
+                                    className="text-2xl font-bold text-gray-400"
+                                >
+                                    =
+                                </motion.span>
+
+                                <motion.div
+                                    initial={{ scale: 0.8, opacity: 0 }}
+                                    whileInView={{ scale: 1, opacity: 1 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: 0.9 }}
+                                    className="flex items-center gap-1"
+                                >
+                                    {[1, 2, 3, 4].map((n, i) => (
+                                        <motion.div
+                                            key={n}
+                                            initial={{ y: 20, opacity: 0 }}
+                                            whileInView={{ y: 0, opacity: 1 }}
+                                            viewport={{ once: true }}
+                                            transition={{ delay: 1 + i * 0.1 }}
+                                            className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white text-sm font-bold shadow-lg"
+                                        >
+                                            ✓
+                                        </motion.div>
+                                    ))}
+                                </motion.div>
+                            </div>
+
+                            <motion.p
+                                initial={{ opacity: 0 }}
+                                whileInView={{ opacity: 1 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: 1.4 }}
+                                className="text-center text-lg font-bold text-gray-800"
+                            >
+                                I deliver <span className="text-green-600">4x output</span> using AI-powered workflows
+                            </motion.p>
+                        </div>
+
+                        <div className="border-t border-gray-100 pt-6">
+                            <h3 className="font-bold text-sm mb-4 flex items-center gap-2 text-gray-500 uppercase tracking-wider">
+                                <Zap className="text-black" size={16} />
+                                What I've built:
+                            </h3>
+                            <ul className="space-y-3">
+                                {[
+                                    "LLM orchestration with auto-fallback",
+                                    "Multi-agent academic systems",
+                                    "Offline RAG for enterprise",
+                                    "Cache-aware AI architectures"
+                                ].map((item, i) => (
+                                    <li key={i} className="flex items-start gap-3 text-gray-700 text-sm">
+                                        <div className="mt-1 min-w-[6px] h-[6px] rounded-full bg-black" />
+                                        <span className="leading-snug">{item}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
                     </div>
                 </motion.div>
             </div>
         </section>
     );
 };
+
 
 const Education = () => {
     return (
@@ -823,7 +947,7 @@ const Footer = () => (
 
 export default function Portfolio() {
     return (
-        <div className="bg-white min-h-screen selection:bg-gray-200 selection:text-black" style={{ fontFamily: "'Outfit', sans-serif" }}>
+        <div className="bg-white min-h-screen selection:bg-gray-200 selection:text-black pb-20 md:pb-0" style={{ fontFamily: "'Outfit', sans-serif" }}>
             {/* Inject Google Font */}
             <style dangerouslySetInnerHTML={{
                 __html: `
@@ -833,10 +957,10 @@ export default function Portfolio() {
             <Navbar />
             <Hero />
             <ValueProp />
-            <Education />
-            <Experience />
             <Projects />
+            <Experience />
             <Skills />
+            <Education />
             <Blog />
             <Footer />
         </div>
