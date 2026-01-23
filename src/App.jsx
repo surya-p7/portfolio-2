@@ -537,20 +537,20 @@ const ValueProp = () => {
                         </div>
 
                         {/* What I've Built Section */}
-                        <div className="border-t border-gray-100 pt-8">
-                            <h3 className="font-bold text-lg mb-5 flex items-center gap-2 text-black">
-                                <Zap className="text-black" size={20} fill="currentColor" />
+                        <div className="border-t border-gray-100 pt-6">
+                            <h3 className="font-bold text-lg mb-6 flex items-center gap-2">
+                                <Zap className="text-black" size={20} />
                                 Over the last months, I’ve built:
                             </h3>
                             <ul className="space-y-4">
                                 {[
-                                    "LLM orchestration with auto-fallback",
-                                    "Multi-agent academic systems",
-                                    "Offline RAG for enterprise",
-                                    "Cache-aware AI architectures"
+                                    "LLM orchestration engines with dynamic prompting and auto-fallback",
+                                    "Agent-based academic systems (Student, Teacher, Curriculum agents)",
+                                    "RAG pipelines optimized for offline, privacy-critical environments",
+                                    "Cache-aware architectures to reduce latency and hallucination"
                                 ].map((item, i) => (
-                                    <li key={i} className="flex items-start gap-3 text-gray-700 font-medium">
-                                        <div className="mt-2 w-1.5 h-1.5 rounded-full bg-black shrink-0" />
+                                    <li key={i} className="flex items-start gap-3 text-gray-700">
+                                        <div className="mt-1.5 min-w-[6px] h-[6px] rounded-full bg-black" />
                                         <span className="leading-snug">{item}</span>
                                     </li>
                                 ))}
