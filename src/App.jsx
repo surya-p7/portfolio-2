@@ -462,79 +462,8 @@ const ValueProp = () => {
                     <div className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm relative overflow-hidden">
                         <div className="absolute -top-4 -right-4 w-20 h-20 bg-gray-100 rounded-full blur-2xl -z-10" />
 
-                        {/* AI Multiplier Animation */}
-                        <div className="mb-0">
-                            {/* Top Row: Equation */}
-                            <div className="flex items-center justify-center gap-3 md:gap-4 mb-8">
-                                <motion.div
-                                    initial={{ scale: 0.8, opacity: 0 }}
-                                    whileInView={{ scale: 1, opacity: 1 }}
-                                    viewport={{ once: true }}
-                                    className="flex flex-col items-center gap-2"
-                                >
-                                    <div className="w-14 h-14 md:w-16 md:h-16 bg-black rounded-full flex items-center justify-center text-white text-2xl font-bold font-mono">
-                                        1
-                                    </div>
-                                    <span className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Engineer</span>
-                                </motion.div>
+                        {/* AI Multiplier Animation Removed */}
 
-                                <motion.div
-                                    initial={{ scale: 0, rotate: -15 }}
-                                    whileInView={{ scale: 1, rotate: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: 0.2 }}
-                                    className="text-orange-400 text-3xl"
-                                >
-                                    <Zap size={28} fill="currentColor" />
-                                </motion.div>
-
-                                <motion.div
-                                    initial={{ scale: 0 }}
-                                    whileInView={{ scale: 1 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: 0.4 }}
-                                    className="bg-black px-5 py-2.5 rounded-full text-white font-bold text-lg border-2 border-transparent"
-                                >
-                                    + AI
-                                </motion.div>
-
-                                <motion.span
-                                    initial={{ opacity: 0 }}
-                                    whileInView={{ opacity: 1 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: 0.5 }}
-                                    className="text-3xl font-bold text-gray-300 mx-1"
-                                >
-                                    =
-                                </motion.span>
-
-                                <motion.div
-                                    initial={{ scale: 0.8, opacity: 0 }}
-                                    whileInView={{ scale: 1, opacity: 1 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: 0.6 }}
-                                    className="flex items-center gap-1.5"
-                                >
-                                    {[1, 2, 3, 4].map((n, i) => (
-                                        <motion.div
-                                            key={n}
-                                            initial={{ scale: 0, opacity: 0 }}
-                                            whileInView={{ scale: 1, opacity: 1 }}
-                                            viewport={{ once: true }}
-                                            transition={{ delay: 0.8 + i * 0.1, type: "spring", stiffness: 200 }}
-                                            className="w-9 h-9 md:w-10 md:h-10 bg-green-500 rounded-full flex items-center justify-center text-white shadow-sm"
-                                        >
-                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                                                <polyline points="20 6 9 17 4 12"></polyline>
-                                            </svg>
-                                        </motion.div>
-                                    ))}
-                                </motion.div>
-                            </div>
-
-                            {/* Headline */}
-                            {/* Headline removed as per user request */}
-                        </div>
 
                         {/* What I've Built Section */}
                         <div className="border-t border-gray-100 pt-6">
