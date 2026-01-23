@@ -6,8 +6,8 @@ import { Github, Linkedin, Mail, ExternalLink, Terminal, Cpu, Database, Server, 
 
 const PERSONAL_DETAILS = {
     name: "Perumalla Surya Pranav",
-    role: "AI Engineer | Building Reliable GenAI Systems, RAG Pipelines & LLM Orchestration",
-    tagline: "I design and ship production-ready GenAI systems treating LLMs as unreliable dependencies and building guardrails with orchestration, retrieval, caching, and fallback logic.",
+    role: "AI Engineer | Reliable GenAI Systems",
+    tagline: "I build production-grade GenAI systems with orchestration, retrieval, and fallback.",
     credibilityLine: "Built multi-backend LLM orchestration engines, offline RAG systems, and agent-driven academic platforms used in real workflows.",
     location: "Hyderabad, India",
     email: "suryapranavperumalla@gmail.com",
@@ -60,9 +60,9 @@ const EXPERIENCE = [
 const PROJECTS = [
     {
         title: "PromptForge",
-        subtitle: "LLM Orchestration Engine for Reliable GenAI Systems",
+        subtitle: "LLM Orchestration Engine",
         category: "LLM Orchestration",
-        impactHook: "A production-focused LLM orchestration engine that enables deterministic behavior across multiple providers using reverse prompting, dynamic prompt construction, and automatic fallback.",
+        impactHook: "A production-grade orchestration engine for deterministic multi-LLM systems.",
         problem: "Modern LLM applications are brittle, responses vary across providers, failures are silent, and hallucinations are hard to control in production.",
         points: [
             "Designed an orchestration layer that treats LLMs as unreliable external services",
@@ -82,9 +82,9 @@ const PROJECTS = [
     },
     {
         title: "Offline RFP Analyzer",
-        subtitle: "Privacy-First RAG System for Confidential Documents",
+        subtitle: "Offline RAG for Enterprise Documents",
         category: "Enterprise GenAI",
-        impactHook: "An offline, privacy-preserving RAG system for analyzing large RFP documents in air-gapped enterprise environments.",
+        impactHook: "An offline RAG system for privacy-critical enterprise documents.",
         problem: "Enterprises handling sensitive RFPs cannot send documents to cloud-hosted LLM APIs, yet still need fast summarization and query-based exploration.",
         points: [
             "Designed a fully offline RAG pipeline using IBM Granite via Ollama",
@@ -105,9 +105,9 @@ const PROJECTS = [
     },
     {
         title: "AI Image Caption Generator",
-        subtitle: "Production-Ready Vision-Language App",
+        subtitle: "Vision-Language Inference System",
         category: "Full-Stack AI",
-        impactHook: "A full-stack image captioning application delivering contextual, multilingual captions with a production-grade backend.",
+        impactHook: "A production-grade vision-language inference system.",
         problem: "Most image captioning demos fail in real usage due to unstable APIs, poor deployment practices, and lack of observability.",
         points: [
             "Developed a FastAPI backend using Gemini Vision Pro",
@@ -415,7 +415,7 @@ const ValueProp = () => {
                             <span className="text-sm font-bold uppercase tracking-widest text-gray-500">What I Actually Do</span>
                         </div>
                         <h2 className="text-3xl md:text-4xl font-bold mb-6 tracking-tighter leading-tight">
-                            I work on GenAI as a <span className="text-gray-500 line-through decoration-2 decoration-gray-300">demo</span> <span className="underline decoration-black decoration-4 underline-offset-4">systems</span> problem.
+                            I treat GenAI as a <span className="underline decoration-black decoration-4 underline-offset-4">systems engineering</span> problem.
                         </h2>
                         <p className="text-lg text-gray-600 leading-relaxed mb-8">
                             My focus is on making LLM-based applications deterministic, observable, and production-ready. I treat LLMs as unreliable dependencies and design systems that remain stable when they fail.
@@ -634,13 +634,15 @@ const Projects = () => {
                                         {project.impactHook}
                                     </p>
 
-                                    {/* Problem */}
-                                    <div className="bg-gray-50 rounded-lg p-4 mb-4 border-l-4 border-gray-300">
-                                        <p className="text-sm text-gray-600">
-                                            <span className="font-semibold text-gray-800">Problem: </span>
-                                            {project.problem}
-                                        </p>
-                                    </div>
+                                    {/* Problem - Only for flagship */}
+                                    {project.isFlagship && (
+                                        <div className="bg-gray-50 rounded-lg p-4 mb-4 border-l-4 border-gray-300">
+                                            <p className="text-sm text-gray-600">
+                                                <span className="font-semibold text-gray-800">Problem: </span>
+                                                {project.problem}
+                                            </p>
+                                        </div>
+                                    )}
 
                                     {/* What I Built */}
                                     <div className="mb-4">
