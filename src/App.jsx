@@ -446,7 +446,7 @@ const ValueProp = () => {
                             I treat GenAI as a <span className="underline decoration-black dark:decoration-white decoration-4 underline-offset-4">systems engineering</span> problem.
                         </h2>
                         <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
-                           I design GenAI systems that remain stable under model failures, latency spikes, and hallucinations.
+                            I design GenAI systems that remain stable under model failures, latency spikes, and hallucinations.
 
                         </p>
                     </div>
@@ -866,13 +866,7 @@ const Footer = () => (
 
 export default function Portfolio() {
     return (
-        <div className="bg-white dark:bg-black min-h-screen selection:bg-gray-200 dark:selection:bg-gray-800 selection:text-black dark:selection:text-white pb-20 md:pb-0" style={{ fontFamily: "'Outfit', sans-serif" }}>
-            {/* Inject Google Font */}
-            <style dangerouslySetInnerHTML={{
-                __html: `
-        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
-        body { font-family: 'Outfit', sans-serif; }
-      `}} />
+        <div className="bg-white dark:bg-black min-h-screen selection:bg-gray-200 dark:selection:bg-gray-800 selection:text-black dark:selection:text-white pb-20 md:pb-0">
             <Navbar />
             <Hero />
             <ValueProp />
