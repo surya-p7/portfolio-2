@@ -446,7 +446,8 @@ const ValueProp = () => {
                             I treat GenAI as a <span className="underline decoration-black dark:decoration-white decoration-4 underline-offset-4">systems engineering</span> problem.
                         </h2>
                         <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
-                            My focus is on making LLM-based applications deterministic, observable, and production-ready. I treat LLMs as unreliable dependencies and design systems that remain stable when they fail.
+                           I design GenAI systems that remain stable under model failures, latency spikes, and hallucinations.
+
                         </p>
                     </div>
 
@@ -683,13 +684,13 @@ const Projects = () => {
                                         </ul>
                                     </div>
 
-                                    {/* Outcome */}
+                                    {/* Outcome
                                     <div className="bg-green-50 rounded-lg p-4 mb-6 border-l-4 border-green-500">
                                         <p className="text-sm text-green-800">
                                             <span className="font-semibold">Outcome: </span>
                                             {project.outcome}
                                         </p>
-                                    </div>
+                                    </div> */}
 
                                     {/* Tech Stack */}
                                     <div className="flex flex-wrap gap-2 pt-4 border-t border-gray-100 dark:border-gray-800 mb-4">
