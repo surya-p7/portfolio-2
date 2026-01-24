@@ -491,7 +491,7 @@ const Education = () => {
         <section className="py-24 px-6 bg-white dark:bg-black border-b border-gray-100 dark:border-gray-800">
             <div className="max-w-6xl mx-auto">
                 {/* Changed background from blue-50 to white, changed border to gray-200 */}
-                <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 p-8 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+                <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 p-8 bg-white dark:bg-neutral-950 rounded-2xl border border-gray-200 dark:border-white/10 shadow-sm">
                     <div className="flex items-start gap-4">
                         {/* Changed icon color to black */}
                         <div className="bg-gray-50 dark:bg-gray-800 p-3 rounded-xl shadow-sm text-black dark:text-white border border-gray-100 dark:border-gray-700">
@@ -543,7 +543,7 @@ const Experience = () => {
                             transition={{ delay: i * 0.2 }}
                             className="group relative pl-8 border-l-2 border-gray-200 dark:border-gray-800 hover:border-black dark:hover:border-white transition-colors duration-500"
                         >
-                            <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white dark:bg-gray-900 border-2 border-gray-300 dark:border-gray-700 group-hover:border-black dark:group-hover:border-white group-hover:scale-125 transition-all duration-300" />
+                            <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white dark:bg-black border-2 border-gray-300 dark:border-white/20 group-hover:border-black dark:group-hover:border-white group-hover:scale-125 transition-all duration-300" />
 
                             <div className="flex flex-col md:flex-row md:items-center justify-between mb-2">
                                 <div className="flex items-center gap-3">
@@ -615,7 +615,7 @@ const Projects = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: i * 0.1 }}
-                            className={`bg-white dark:bg-gray-900 rounded-2xl overflow-hidden group border ${project.isFlagship ? 'border-black dark:border-white shadow-lg' : 'border-gray-200 dark:border-gray-800'} hover:shadow-xl transition-all duration-300`}
+                            className={`bg-white dark:bg-neutral-950 rounded-2xl overflow-hidden group border ${project.isFlagship ? 'border-black dark:border-white shadow-lg' : 'border-gray-200 dark:border-white/10'} hover:shadow-xl transition-all duration-300`}
                         >
                             <div className="grid md:grid-cols-3 gap-0">
                                 {/* Image Section */}
@@ -747,7 +747,7 @@ const Skills = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: i * 0.1 }}
-                            className="bg-white dark:bg-gray-900 p-8 rounded-2xl border border-gray-200 dark:border-gray-800 hover:border-black dark:hover:border-white transition-colors duration-300"
+                            className="bg-white dark:bg-neutral-950 p-8 rounded-2xl border border-gray-200 dark:border-white/10 hover:border-black dark:hover:border-white transition-colors duration-300"
                         >
                             <h3 className="text-xl font-bold mb-6 flex items-center gap-3 tracking-tight text-black dark:text-white">
                                 {i === 0 && <Network className="text-black dark:text-white" size={24} />}
@@ -797,7 +797,7 @@ const Blog = () => {
                             viewport={{ once: true }}
                             transition={{ delay: i * 0.2 }}
                             whileHover={{ y: -5 }}
-                            className="bg-white dark:bg-gray-900 p-8 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm hover:shadow-lg transition-all duration-300 group"
+                            className="bg-white dark:bg-neutral-950 p-8 rounded-2xl border border-gray-200 dark:border-white/10 shadow-sm hover:shadow-lg transition-all duration-300 group"
                         >
                             <div className="flex items-center justify-between mb-4">
                                 {/* Changed pill from blue to gray/black */}
