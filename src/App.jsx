@@ -470,8 +470,8 @@ const ValueProp = () => {
                             <Equal size={20} className="text-gray-300 dark:text-gray-600" />
 
                             <div className="flex flex-col items-center gap-2">
-                                <div className="px-6 py-4 bg-green-50 dark:bg-green-900/20 rounded-full border-2 border-green-500 dark:border-green-500/50">
-                                    <span className="text-xl font-black text-green-600 dark:text-green-400 tracking-tight">10x Output</span>
+                                <div className="px-6 py-4 bg-transparent rounded-full border-2 border-black dark:border-white">
+                                    <span className="text-xl font-black text-black dark:text-white tracking-tight">4x Output</span>
                                 </div>
                                 <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Impact</span>
                             </div>
