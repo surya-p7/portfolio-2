@@ -28,7 +28,7 @@ const EDUCATION = [
 const EXPERIENCE = [
     {
         company: "DimensionLeap Technologies Pvt. Ltd.",
-        role: "AI / GenAI Intern",
+        role: "AI Intern",
         period: "Dec 2025 – Present",
         logo: "/dimensionleap.jfif",
         linkedIn: "https://in.linkedin.com/company/dimensionleap-technologies-pvt-ltd",
@@ -42,7 +42,7 @@ const EXPERIENCE = [
     },
     {
         company: "L&T Technology Services (LTTS)",
-        role: "AI / GenAI Intern",
+        role: "Intern",
         period: "May 2025 – Aug 2025",
         logo: "/ltts.jpg",
         linkedIn: "https://www.linkedin.com/company/lntts/",
