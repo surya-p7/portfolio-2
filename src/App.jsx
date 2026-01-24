@@ -452,7 +452,7 @@ const ValueProp = () => {
                     </div>
 
                     {/* AI Productivity Visual */}
-                    <div className="bg-white dark:bg-gray-900 p-8 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm relative overflow-hidden">
+                    <div className="bg-white dark:bg-neutral-950 p-8 rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm relative overflow-hidden">
                         <div className="absolute -top-4 -right-4 w-20 h-20 bg-gray-100 dark:bg-gray-800 rounded-full blur-2xl -z-10" />
 
                         {/* AI Multiplier Animation Removed */}
