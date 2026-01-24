@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { Github, Linkedin, Mail, ExternalLink, Terminal, Cpu, Database, Server, ChevronDown, Download, Code, Brain, Zap, Layers, BookOpen, ArrowRight, GraduationCap, MapPin, Network, Workflow, Lock, User, Briefcase, PenTool, Moon, Sun, Plus, Equal } from 'lucide-react';
+import { Github, Linkedin, Mail, ExternalLink, Terminal, Cpu, Database, Server, ChevronDown, Download, Code, Brain, Zap, Layers, BookOpen, ArrowRight, GraduationCap, MapPin, Network, Workflow, Lock, User, Briefcase, PenTool, Moon, Sun, Plus, Equal, ArrowUpRight } from 'lucide-react';
 
 // --- Data ---
 
@@ -413,10 +413,19 @@ const Hero = () => {
                         <a
                             href="/resume.pdf"
                             download
-                            className="bg-gray-100 text-black px-8 py-4 rounded-full font-medium hover:bg-gray-200 transition-all flex items-center gap-2"
+                            className="bg-gray-100 dark:bg-gray-800 text-black dark:text-white px-8 py-4 rounded-full font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-all flex items-center gap-2"
                         >
                             Download CV
                             <Download size={18} />
+                        </a>
+                        <a
+                            href="https://calendly.com/suryapranavperumalla/new-meeting"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="border border-gray-200 dark:border-white/20 text-gray-600 dark:text-gray-300 px-8 py-4 rounded-full font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-all flex items-center gap-2"
+                        >
+                            Technical Discussion
+                            <ArrowUpRight size={18} />
                         </a>
                     </motion.div>
                 </div>
