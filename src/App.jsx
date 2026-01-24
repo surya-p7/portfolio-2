@@ -307,8 +307,8 @@ const Navbar = () => {
             </nav>
 
             {/* Mobile Bottom Nav */}
-            <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 dark:bg-black backdrop-blur-md border-t border-gray-200 dark:border-white/10 safe-area-bottom rounded-t-3xl shadow-lg dark:shadow-none">
-                <div className="flex justify-around items-center h-20 px-2 pb-2">
+            <nav className="md:hidden fixed bottom-6 left-4 right-4 z-50 bg-white/90 dark:bg-neutral-950/90 backdrop-blur-lg border border-gray-200 dark:border-white/10 safe-area-bottom rounded-full shadow-2xl dark:shadow-black/50">
+                <div className="flex justify-around items-center h-16 px-1">
                     {[
                         { name: 'Why Me', icon: <User size={20} />, href: '#whyme' },
                         { name: 'Work', icon: <Code size={20} />, href: '#work' },
@@ -319,10 +319,10 @@ const Navbar = () => {
                         <a
                             key={item.name}
                             href={item.href}
-                            className="flex flex-col items-center justify-center gap-1 text-gray-400 dark:text-gray-500 hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/5 rounded-xl px-3 py-2 transition-all w-16"
+                            className="flex flex-col items-center justify-center gap-1 text-gray-500 dark:text-neutral-400 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-neutral-800 rounded-full px-3 py-1.5 transition-all w-16"
                         >
                             {item.icon}
-                            <span className="text-[10px] font-medium">{item.name}</span>
+                            <span className="text-[10px] font-medium leading-none mt-1">{item.name}</span>
                         </a>
                     ))}
                 </div>
