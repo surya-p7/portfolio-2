@@ -461,7 +461,7 @@ const Hero = () => {
                             href="https://calendly.com/suryapranavperumalla/new-meeting"
                             target="_blank"
                             rel="noreferrer"
-                            className="border border-gray-200 dark:border-white/20 text-gray-600 dark:text-gray-300 px-8 py-4 rounded-full font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-all flex items-center gap-2"
+                            className="border border-gray-200 dark:border-white/20 text-black dark:text-white px-8 py-4 rounded-full font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-all flex items-center gap-2"
                         >
                             Book 15-Min Call
                             <ArrowUpRight size={18} />
@@ -571,6 +571,16 @@ const Education = () => {
     return (
         <section id="education" className="py-24 px-6 bg-white dark:bg-black border-b border-gray-100 dark:border-gray-800">
             <div className="max-w-6xl mx-auto">
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true }}
+                    className="mb-12"
+                >
+                    <h2 className="text-4xl font-bold mb-4 tracking-tighter dark:text-white">Education</h2>
+                    <div className="h-1 w-20 bg-black dark:bg-white rounded-full" />
+                </motion.div>
+
                 {/* Changed background from blue-50 to white, changed border to gray-200 */}
                 <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 p-8 bg-white dark:bg-neutral-950 rounded-2xl border border-gray-200 dark:border-white/10 shadow-sm">
                     <div className="flex items-start gap-4">
@@ -863,15 +873,16 @@ const Skills = () => {
 const TechStack = () => {
     return (
         <section className="py-32 px-6 bg-white dark:bg-black border-b border-gray-100 dark:border-gray-800">
-            <div className="max-w-4xl mx-auto text-center">
+            <div className="max-w-6xl mx-auto">
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     className="mb-16"
                 >
                     <h2 className="text-4xl font-bold mb-4 tracking-tighter dark:text-white">Tech Stack</h2>
-                    <p className="text-gray-500 dark:text-gray-400">Production-ready tools I use end-to-end</p>
+                    <div className="h-1 w-20 bg-black dark:bg-white rounded-full" />
+                    <p className="mt-4 text-gray-500 dark:text-gray-400">Production-ready tools I use end-to-end</p>
                 </motion.div>
 
                 <div className="space-y-16">
