@@ -307,8 +307,8 @@ const Navbar = () => {
             </nav>
 
             {/* Mobile Bottom Nav */}
-            <nav className="md:hidden fixed bottom-6 left-4 right-4 z-50 bg-white/90 dark:bg-neutral-950/90 backdrop-blur-lg border border-gray-200 dark:border-white/10 safe-area-bottom rounded-full shadow-2xl dark:shadow-black/50">
-                <div className="flex justify-around items-center h-16 px-1">
+            <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-black border-t border-gray-200 dark:border-white/10 safe-area-bottom">
+                <div className="flex justify-around items-center h-16 px-2">
                     {[
                         { name: 'Why Me', icon: <User size={20} />, href: '#whyme' },
                         { name: 'Work', icon: <Code size={20} />, href: '#work' },
@@ -319,7 +319,7 @@ const Navbar = () => {
                         <a
                             key={item.name}
                             href={item.href}
-                            className="flex flex-col items-center justify-center gap-1 text-gray-500 dark:text-neutral-400 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-neutral-800 rounded-full px-3 py-1.5 transition-all w-16"
+                            className="flex flex-col items-center justify-center gap-1 text-gray-500 dark:text-neutral-400 hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-neutral-800 rounded-lg px-3 py-1.5 transition-all w-16"
                         >
                             {item.icon}
                             <span className="text-[10px] font-medium leading-none mt-1">{item.name}</span>
@@ -424,7 +424,7 @@ const Hero = () => {
                             rel="noreferrer"
                             className="border border-gray-200 dark:border-white/20 text-gray-600 dark:text-gray-300 px-8 py-4 rounded-full font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-all flex items-center gap-2"
                         >
-                            Technical Discussion
+                            Book 15-Min Call
                             <ArrowUpRight size={18} />
                         </a>
                     </motion.div>
@@ -437,7 +437,7 @@ const Hero = () => {
 
 const ValueProp = () => {
     return (
-        <section id="whyme" className="py-32 bg-gray-50 dark:bg-black">
+        <section id="whyme" className="py-32 bg-white dark:bg-black">
             <div className="max-w-6xl mx-auto px-6">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -464,7 +464,7 @@ const ValueProp = () => {
                                 <div className="p-4 bg-gray-100 dark:bg-neutral-900 rounded-full border border-gray-200 dark:border-white/10">
                                     <User size={24} className="text-black dark:text-white" />
                                 </div>
-                                <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Engineer</span>
+                                <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Architect</span>
                             </div>
 
                             <Plus size={20} className="text-gray-300 dark:text-gray-600" />
@@ -810,7 +810,7 @@ const Skills = () => {
 
 const Blog = () => {
     return (
-        <section id="blog" className="py-32 px-6 bg-gray-50 dark:bg-black">
+        <section id="blog" className="py-32 px-6 bg-white dark:bg-black">
             <div className="max-w-6xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0 }}
