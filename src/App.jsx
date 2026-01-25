@@ -377,7 +377,6 @@ const Hero = () => {
                     transition={{ delay: 0.6, duration: 0.8 }}
                     className="text-xl md:text-3xl font-medium text-gray-700 dark:text-gray-300 mb-8 flex items-center gap-3"
                 >
-                    <span className="w-10 h-1 bg-black dark:bg-white rounded-full inline-block"></span>
                     {PERSONAL_DETAILS.role}
                 </motion.h2>
 
