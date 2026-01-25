@@ -233,7 +233,7 @@ const Navbar = () => {
     return (
         <>
             {/* Top Navbar */}
-            <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-black/95 backdrop-blur-md border-b border-gray-100 dark:border-gray-800 transition-colors duration-300">
+            <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-black/95 backdrop-blur-md transition-colors duration-300">
                 <div className="max-w-6xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
                     {/* Brand with Photo */}
                     <motion.a
@@ -454,7 +454,7 @@ const Hero = () => {
                         <a
                             href="/resume.pdf"
                             download
-                            className="bg-gray-100 dark:bg-gray-800 text-black dark:text-white px-8 py-4 rounded-full font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-all flex items-center gap-2"
+                            className="border border-gray-200 dark:border-white/20 text-gray-900 dark:text-white px-8 py-4 rounded-full font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-all flex items-center gap-2"
                         >
                             Download CV
                             <Download size={18} />
