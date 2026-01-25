@@ -167,6 +167,14 @@ const BLOG_POSTS = [
     }
 ];
 
+const TECH_STACK = {
+    "GenAI & LLMs": ["OpenAI", "Gemini", "Ollama", "IBM Granite", "LangChain", "CrewAI", "FAISS", "Sentence-Transformers"],
+    "Backend & APIs": ["Python", "FastAPI", "Node.js"],
+    "Frontend": ["React"],
+    "Infra & DevOps": ["Docker", "GitHub Actions", "Vercel", "Render"],
+    "Data & Storage": ["MongoDB", "PostgreSQL", "SQLite"]
+};
+
 // --- Components ---
 
 const Navbar = () => {
@@ -818,6 +826,38 @@ const Skills = () => {
     );
 };
 
+const TechStack = () => {
+    return (
+        <section className="py-20 px-6 bg-white dark:bg-black border-b border-gray-100 dark:border-gray-800">
+            <div className="max-w-6xl mx-auto">
+                <div className="mb-10">
+                    <h2 className="text-xl font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500">Tech Stack</h2>
+                </div>
+
+                <div className="grid md:grid-cols-4 gap-x-8 gap-y-12">
+                    {Object.entries(TECH_STACK).map(([category, items], i) => (
+                        <div key={i}>
+                            <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4 border-b border-gray-100 dark:border-white/10 pb-2">
+                                {category}
+                            </h3>
+                            <div className="flex flex-wrap gap-2">
+                                {items.map((item, j) => (
+                                    <span
+                                        key={j}
+                                        className="inline-block text-sm font-medium text-gray-800 dark:text-gray-200 bg-white dark:bg-neutral-900 border border-gray-200 dark:border-white/10 px-3 py-1.5 rounded-full"
+                                    >
+                                        {item}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+};
+
 const Blog = () => {
     return (
         <section id="blog" className="py-32 px-6 bg-white dark:bg-black">
@@ -920,6 +960,7 @@ export default function Portfolio() {
             <Experience />
             <Skills />
             <Education />
+            <TechStack />
             <Blog />
             <Footer />
         </div>
