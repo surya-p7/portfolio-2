@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { Github, Linkedin, Mail, ExternalLink, Terminal, Cpu, Database, Server, ChevronDown, Download, Code, Brain, Zap, Layers, BookOpen, ArrowRight, GraduationCap, MapPin, Network, Workflow, Lock, User, Briefcase, PenTool, Moon, Sun, Plus, Equal, ArrowUpRight, Rocket } from 'lucide-react';
+import { Github, Linkedin, Mail, ExternalLink, Terminal, Cpu, Database, Server, ChevronDown, Download, Code, Brain, Zap, Layers, BookOpen, ArrowRight, GraduationCap, MapPin, Network, Workflow, Lock, User, Briefcase, PenTool, Moon, Sun, Plus, Equal, ArrowUpRight } from 'lucide-react';
 
 // --- Data ---
 
@@ -202,10 +202,10 @@ const TECH_STACK_GROUPS = [
         items: [
             { name: "Git", slug: "git" },
             { name: "GitHub", slug: "github" },
-            { name: "VS Code", slug: "visualstudiocode" },
+            { name: "VS Code", slug: "visual-studio-code" },
             { name: "Figma", slug: "figma" },
             { name: "Notion", slug: "notion" },
-            { name: "Antigravity", icon: Rocket }
+            { name: "Antigravity", img: "/logo.png" }
         ]
     }
 ];
@@ -897,6 +897,12 @@ const TechStack = () => {
                                         <div className="w-5 h-5 relative flex items-center justify-center">
                                             {item.icon ? (
                                                 <item.icon size={20} className="text-gray-700 dark:text-gray-300" />
+                                            ) : item.img ? (
+                                                <img
+                                                    src={item.img}
+                                                    alt={item.name}
+                                                    className="w-full h-full object-contain"
+                                                />
                                             ) : (
                                                 <img
                                                     src={`https://cdn.simpleicons.org/${item.slug}`}
