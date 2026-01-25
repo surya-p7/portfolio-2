@@ -233,7 +233,7 @@ const Navbar = () => {
     return (
         <>
             {/* Top Navbar */}
-            <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-black/95 backdrop-blur-md transition-colors duration-300">
+            <nav className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${isOpen ? '!bg-black' : 'bg-white/95 dark:bg-black/95 backdrop-blur-md'}`}>
                 <div className="max-w-6xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
                     {/* Brand with Photo */}
                     <motion.a
@@ -245,15 +245,15 @@ const Navbar = () => {
                         <img
                             src={`${PERSONAL_DETAILS.github}.png`}
                             alt={PERSONAL_DETAILS.name}
-                            className="w-10 h-10 rounded-full object-cover border-2 border-gray-100 dark:border-gray-800"
+                            className={`w-10 h-10 rounded-full object-cover border-2 border-gray-100 dark:border-gray-800 ${isOpen ? '!border-gray-800' : ''}`}
                             onError={(e) => {
                                 e.currentTarget.src = "https://api.dicebear.com/7.x/avataaars/svg?seed=Felix";
                             }}
                         />
                         <div>
-                            <p className="font-bold text-gray-900 dark:text-white text-sm leading-tight">{PERSONAL_DETAILS.name}</p>
+                            <p className={`font-bold text-gray-900 dark:text-white text-sm leading-tight ${isOpen ? '!text-white' : ''}`}>{PERSONAL_DETAILS.name}</p>
                             <div className="flex items-center gap-1.5">
-                                <span className="text-xs text-gray-500 dark:text-gray-400">AI Engineer</span>
+                                <span className={`text-xs text-gray-500 dark:text-gray-400 ${isOpen ? '!text-gray-400' : ''}`}>AI Engineer</span>
                                 <span className="flex items-center gap-1 text-xs text-green-600 dark:text-green-400 font-medium">
                                     <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
                                     Open to work
@@ -288,7 +288,7 @@ const Navbar = () => {
                     <div className="flex items-center gap-2 md:hidden">
                         <button
                             onClick={toggleTheme}
-                            className="p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                            className={`p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors ${isOpen ? '!text-white !hover:bg-gray-800' : ''}`}
                             aria-label="Toggle theme"
                         >
                             {isDark ? <Sun size={20} /> : <Moon size={20} />}
@@ -303,15 +303,15 @@ const Navbar = () => {
                             <div className="w-6 flex flex-col gap-1.5">
                                 <motion.span
                                     animate={{ rotate: isOpen ? 45 : 0, y: isOpen ? 8 : 0 }}
-                                    className="block h-0.5 w-6 bg-black dark:bg-white rounded-full origin-center"
+                                    className={`block h-0.5 w-6 rounded-full origin-center ${isOpen ? '!bg-white' : 'bg-black dark:bg-white'}`}
                                 />
                                 <motion.span
                                     animate={{ opacity: isOpen ? 0 : 1 }}
-                                    className="block h-0.5 w-6 bg-black dark:bg-white rounded-full"
+                                    className={`block h-0.5 w-6 rounded-full ${isOpen ? '!bg-white' : 'bg-black dark:bg-white'}`}
                                 />
                                 <motion.span
                                     animate={{ rotate: isOpen ? -45 : 0, y: isOpen ? -8 : 0 }}
-                                    className="block h-0.5 w-6 bg-black dark:bg-white rounded-full origin-center"
+                                    className={`block h-0.5 w-6 rounded-full origin-center ${isOpen ? '!bg-white' : 'bg-black dark:bg-white'}`}
                                 />
                             </div>
                         </button>
@@ -343,10 +343,10 @@ const Navbar = () => {
                         </motion.div>
                     )}
                 </AnimatePresence>
-            </nav>
+            </nav >
 
             {/* Mobile Bottom Nav */}
-            <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-black border-t border-gray-200 dark:border-white/10 safe-area-bottom">
+            < nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-black border-t border-gray-200 dark:border-white/10 safe-area-bottom" >
                 <div className="flex justify-around items-center h-16 px-2">
                     {[
                         { name: 'Why Me', icon: <User size={20} />, href: '#whyme' },
@@ -366,7 +366,7 @@ const Navbar = () => {
                         </a>
                     ))}
                 </div>
-            </nav>
+            </nav >
         </>
     );
 };
