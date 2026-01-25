@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { Github, Linkedin, Mail, ExternalLink, Terminal, Cpu, Database, Server, ChevronDown, Download, Code, Brain, Zap, Layers, BookOpen, ArrowRight, GraduationCap, MapPin, Network, Workflow, Lock, User, Briefcase, PenTool, Moon, Sun, Plus, Equal, ArrowUpRight } from 'lucide-react';
+import { Github, Linkedin, Mail, ExternalLink, Terminal, Cpu, Database, Server, ChevronDown, Download, Code, Brain, Zap, Layers, BookOpen, ArrowRight, GraduationCap, MapPin, Network, Workflow, Lock, User, Briefcase, PenTool, Moon, Sun, Plus, Equal, ArrowUpRight, Rocket } from 'lucide-react';
 
 // --- Data ---
 
@@ -167,13 +167,48 @@ const BLOG_POSTS = [
     }
 ];
 
-const TECH_STACK = {
-    "GenAI & LLMs": ["OpenAI", "Gemini", "Ollama", "IBM Granite", "LangChain", "CrewAI", "FAISS", "Sentence-Transformers"],
-    "Backend & APIs": ["Python", "FastAPI", "Node.js"],
-    "Frontend": ["React"],
-    "Infra & DevOps": ["Docker", "GitHub Actions", "Vercel", "Render"],
-    "Data & Storage": ["MongoDB", "PostgreSQL", "SQLite"]
-};
+const TECH_STACK_GROUPS = [
+    {
+        category: "Core Technologies",
+        items: [
+            { name: "Python", slug: "python" },
+            { name: "JavaScript", slug: "javascript" },
+            { name: "React", slug: "react" },
+            { name: "Node.js", slug: "nodedotjs" },
+            { name: "FastAPI", slug: "fastapi" }
+        ]
+    },
+    {
+        category: "AI & GenAI",
+        items: [
+            { name: "OpenAI", slug: "openai" },
+            { name: "LangChain", slug: "langchain" },
+            { name: "Ollama", slug: "ollama" },
+            { name: "CrewAI", slug: "crewai" }, // might not have icon, fallback needed
+            { name: "Hugging Face", slug: "huggingface" }
+        ]
+    },
+    {
+        category: "Data & Infrastructure",
+        items: [
+            { name: "PostgreSQL", slug: "postgresql" },
+            { name: "MongoDB", slug: "mongodb" },
+            { name: "Docker", slug: "docker" },
+            { name: "GitHub Actions", slug: "githubactions" }
+        ]
+    },
+    {
+        category: "Tools",
+        items: [
+            { name: "Git", slug: "git" },
+            { name: "GitHub", slug: "github" },
+            { name: "VS Code", slug: "visualstudiocode" },
+            { name: "Figma", slug: "figma" },
+            { name: "Notion", slug: "notion" },
+            { name: "Antigravity", icon: Rocket }
+        ]
+    }
+];
 
 // --- Components ---
 
@@ -828,29 +863,59 @@ const Skills = () => {
 
 const TechStack = () => {
     return (
-        <section className="py-20 px-6 bg-white dark:bg-black border-b border-gray-100 dark:border-gray-800">
-            <div className="max-w-6xl mx-auto">
-                <div className="mb-10">
-                    <h2 className="text-xl font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500">Tech Stack</h2>
-                </div>
+        <section className="py-32 px-6 bg-white dark:bg-black border-b border-gray-100 dark:border-gray-800">
+            <div className="max-w-4xl mx-auto text-center">
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="mb-16"
+                >
+                    <h2 className="text-4xl font-bold mb-4 tracking-tighter dark:text-white">Tech Stack</h2>
+                    <p className="text-gray-500 dark:text-gray-400">Production-ready tools I use end-to-end</p>
+                </motion.div>
 
-                <div className="grid md:grid-cols-4 gap-x-8 gap-y-12">
-                    {Object.entries(TECH_STACK).map(([category, items], i) => (
-                        <div key={i}>
-                            <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4 border-b border-gray-100 dark:border-white/10 pb-2">
-                                {category}
+                <div className="space-y-16">
+                    {TECH_STACK_GROUPS.map((group, i) => (
+                        <motion.div
+                            key={i}
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: i * 0.1 }}
+                        >
+                            <h3 className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-600 mb-8">
+                                {group.category}
                             </h3>
-                            <div className="flex flex-wrap gap-2">
-                                {items.map((item, j) => (
-                                    <span
+                            <div className="flex flex-wrap justify-center gap-4">
+                                {group.items.map((item, j) => (
+                                    <motion.div
                                         key={j}
-                                        className="inline-block text-sm font-medium text-gray-800 dark:text-gray-200 bg-white dark:bg-neutral-900 border border-gray-200 dark:border-white/10 px-3 py-1.5 rounded-full"
+                                        whileHover={{ y: -4 }}
+                                        className="flex items-center gap-2.5 px-5 py-2.5 bg-white dark:bg-neutral-900 border border-gray-200 dark:border-white/10 rounded-full shadow-sm hover:shadow-md hover:border-black dark:hover:border-white transition-all duration-300 cursor-default"
                                     >
-                                        {item}
-                                    </span>
+                                        <div className="w-5 h-5 relative flex items-center justify-center">
+                                            {item.icon ? (
+                                                <item.icon size={20} className="text-gray-700 dark:text-gray-300" />
+                                            ) : (
+                                                <img
+                                                    src={`https://cdn.simpleicons.org/${item.slug}`}
+                                                    alt=""
+                                                    className="w-full h-full object-contain opacity-70 dark:invert transition-opacity"
+                                                    onError={(e) => {
+                                                        e.currentTarget.style.display = 'none';
+                                                        e.currentTarget.parentElement.innerHTML = '<span class="text-xs font-bold text-gray-400">#</span>';
+                                                    }}
+                                                />
+                                            )}
+                                        </div>
+                                        <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">
+                                            {item.name}
+                                        </span>
+                                    </motion.div>
                                 ))}
                             </div>
-                        </div>
+                        </motion.div>
                     ))}
                 </div>
             </div>
@@ -959,8 +1024,8 @@ export default function Portfolio() {
             <Projects />
             <Experience />
             <Skills />
-            <Education />
             <TechStack />
+            <Education />
             <Blog />
             <Footer />
         </div>
