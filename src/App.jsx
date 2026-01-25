@@ -322,26 +322,24 @@ const Navbar = () => {
                 <AnimatePresence>
                     {isOpen && (
                         <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: 'auto' }}
-                            exit={{ opacity: 0, height: 0 }}
-                            className="md:hidden bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 overflow-hidden"
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: 20 }}
+                            className="md:hidden fixed inset-0 top-16 z-40 bg-black flex flex-col items-center justify-center gap-8"
                         >
-                            <div className="px-6 py-4 flex flex-col gap-4">
-                                {navItems.map((item, i) => (
-                                    <motion.a
-                                        key={item}
-                                        href={`#${item.toLowerCase().replace(' ', '')}`}
-                                        initial={{ opacity: 0, x: -20 }}
-                                        animate={{ opacity: 1, x: 0 }}
-                                        transition={{ delay: i * 0.05 }}
-                                        onClick={() => setIsOpen(false)}
-                                        className="text-lg font-medium text-gray-700 dark:text-gray-200 hover:text-black dark:hover:text-white transition-colors py-2 border-b border-gray-100 dark:border-gray-800 last:border-0"
-                                    >
-                                        {item}
-                                    </motion.a>
-                                ))}
-                            </div>
+                            {navItems.map((item, i) => (
+                                <motion.a
+                                    key={item}
+                                    href={`#${item.toLowerCase().replace(' ', '')}`}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: i * 0.05 + 0.1 }}
+                                    onClick={() => setIsOpen(false)}
+                                    className="text-3xl font-medium text-white hover:text-gray-300 transition-colors"
+                                >
+                                    {item}
+                                </motion.a>
+                            ))}
                         </motion.div>
                     )}
                 </AnimatePresence>
