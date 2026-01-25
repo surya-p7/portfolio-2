@@ -542,7 +542,7 @@ const ValueProp = () => {
                         <div className="border-t border-gray-100 dark:border-gray-800 pt-6">
                             <h3 className="font-bold text-lg mb-6 flex items-center gap-2 dark:text-white">
                                 <Zap className="text-black dark:text-white" size={20} />
-                                Over the last months, I’ve built:
+                                Over the last few years, I’ve built:
                             </h3>
                             <ul className="space-y-4">
                                 {[
