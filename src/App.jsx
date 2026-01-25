@@ -21,7 +21,8 @@ const EDUCATION = [
         institution: "Vignan Institute of Technology and Science",
         location: "Hyderabad, India",
         period: "2022 – 2026",
-        status: "Current CGPA: 8.19"
+        status: "Current CGPA: 8.19",
+        logo: "/vgnt.png"
     }
 ];
 
@@ -528,6 +529,7 @@ const ValueProp = () => {
 };
 
 
+
 const Education = () => {
     return (
         <section className="py-24 px-6 bg-white dark:bg-black border-b border-gray-100 dark:border-gray-800">
@@ -535,10 +537,17 @@ const Education = () => {
                 {/* Changed background from blue-50 to white, changed border to gray-200 */}
                 <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 p-8 bg-white dark:bg-neutral-950 rounded-2xl border border-gray-200 dark:border-white/10 shadow-sm">
                     <div className="flex items-start gap-4">
-                        {/* Changed icon color to black */}
-                        <div className="bg-gray-50 dark:bg-gray-800 p-3 rounded-xl shadow-sm text-black dark:text-white border border-gray-100 dark:border-gray-700">
-                            <GraduationCap size={28} />
-                        </div>
+                        {EDUCATION[0].logo ? (
+                            <img
+                                src={EDUCATION[0].logo}
+                                alt={EDUCATION[0].institution}
+                                className="w-16 h-16 rounded-xl object-contain bg-white border border-gray-100 dark:border-gray-800 p-1"
+                            />
+                        ) : (
+                            <div className="bg-gray-50 dark:bg-gray-800 p-3 rounded-xl shadow-sm text-black dark:text-white border border-gray-100 dark:border-gray-700">
+                                <GraduationCap size={28} />
+                            </div>
+                        )}
                         <div>
                             <h3 className="text-xl font-bold text-gray-900 dark:text-white tracking-tight">{EDUCATION[0].degree}</h3>
                             <p className="text-gray-600 dark:text-gray-400 font-medium flex items-center gap-2 mt-1">
