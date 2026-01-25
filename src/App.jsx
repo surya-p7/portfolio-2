@@ -459,31 +459,37 @@ const ValueProp = () => {
                         </p>
 
                         {/* Force Multiplier Visual */}
-                        <div className="flex flex-wrap items-center gap-4 py-8">
-                            <div className="flex flex-col items-center gap-2">
-                                <div className="p-4 bg-gray-100 dark:bg-neutral-900 rounded-full border border-gray-200 dark:border-white/10">
-                                    <User size={24} className="text-black dark:text-white" />
+                        {/* Force Multiplier Visual */}
+                        <div className="py-8">
+                            <div className="flex flex-wrap items-center gap-4 mb-3">
+                                <div className="flex flex-col items-center gap-2">
+                                    <div className="p-4 bg-gray-100 dark:bg-neutral-900 rounded-full border border-gray-200 dark:border-white/10">
+                                        <User size={24} className="text-black dark:text-white" />
+                                    </div>
+                                    <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Architect</span>
                                 </div>
-                                <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Architect</span>
-                            </div>
 
-                            <Plus size={20} className="text-gray-300 dark:text-gray-600" />
+                                <Plus size={20} className="text-gray-300 dark:text-gray-600" />
 
-                            <div className="flex flex-col items-center gap-2">
-                                <div className="p-4 bg-black dark:bg-white rounded-full border border-black dark:border-white">
-                                    <Zap size={24} className="text-white dark:text-black fill-current" />
+                                <div className="flex flex-col items-center gap-2">
+                                    <div className="p-4 bg-black dark:bg-white rounded-full border border-black dark:border-white">
+                                        <Zap size={24} className="text-white dark:text-black fill-current" />
+                                    </div>
+                                    <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">AI Systems</span>
                                 </div>
-                                <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">AI Systems</span>
-                            </div>
 
-                            <Equal size={20} className="text-gray-300 dark:text-gray-600" />
+                                <Equal size={20} className="text-gray-300 dark:text-gray-600" />
 
-                            <div className="flex flex-col items-center gap-2">
-                                <div className="px-6 py-4 bg-transparent rounded-full border-2 border-black dark:border-white">
-                                    <span className="text-xl font-black text-black dark:text-white tracking-tight">4x Output</span>
+                                <div className="flex flex-col items-center gap-2">
+                                    <div className="px-6 py-4 bg-transparent rounded-full border-2 border-black dark:border-white">
+                                        <span className="text-xl font-black text-black dark:text-white tracking-tight">4x Output</span>
+                                    </div>
+                                    <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Impact</span>
                                 </div>
-                                <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Impact</span>
                             </div>
+                            <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">
+                                Amplify your creative potential with intelligent collaboration.
+                            </p>
                         </div>
                     </div>
 
