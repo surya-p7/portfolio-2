@@ -448,7 +448,6 @@ const ValueProp = () => {
                     {/* Narrative Side */}
                     <div>
                         <div className="flex items-center gap-2 mb-4">
-                            <div className="h-1 w-10 bg-black dark:bg-white rounded-full" />
                             <span className="text-sm font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">What I Actually Do</span>
                         </div>
                         <h2 className="text-3xl md:text-4xl font-bold mb-6 tracking-tighter leading-tight dark:text-white">
