@@ -861,7 +861,7 @@ const Projects = () => {
 
 const Skills = () => {
     return (
-        <section className="py-32 px-6 bg-gray-50/50 dark:bg-black">
+        <section className="py-32 px-6 bg-white dark:bg-black">
             <div className="max-w-6xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0 }}
