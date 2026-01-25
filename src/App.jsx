@@ -213,6 +213,28 @@ const TECH_STACK_GROUPS = [
 
 // --- Components ---
 
+// --- Animations ---
+const ANIMATION_VARIANTS = {
+    container: {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.1,
+                delayChildren: 0.1
+            }
+        }
+    },
+    item: {
+        hidden: { opacity: 0, y: 20 },
+        visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.4, 0, 0.2, 1] } }
+    },
+    scale: {
+        whileHover: { scale: 1.05 },
+        whileTap: { scale: 0.95 }
+    }
+};
+
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [isDark, setIsDark] = useState(false);
@@ -271,9 +293,10 @@ const Navbar = () => {
                                 initial={{ opacity: 0, y: -10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: i * 0.1 }}
-                                className="hover:text-black dark:hover:text-white transition-colors"
+                                className="hover:text-black dark:hover:text-white transition-colors relative group"
                             >
                                 {item}
+                                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-black dark:bg-white transition-all duration-300 group-hover:w-full" />
                             </motion.a>
                         ))}
                         <button
@@ -286,13 +309,14 @@ const Navbar = () => {
                     </div>
 
                     <div className="flex items-center gap-2 md:hidden">
-                        <button
+                        <motion.button
                             onClick={toggleTheme}
-                            className="p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                            whileTap={{ scale: 0.9 }}
+                            className={`p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors ${isOpen ? '!text-white !hover:bg-gray-800' : ''}`}
                             aria-label="Toggle theme"
                         >
                             {isDark ? <Sun size={20} /> : <Moon size={20} />}
-                        </button>
+                        </motion.button>
 
                         {/* Mobile Hamburger Button */}
                         <button
@@ -382,8 +406,8 @@ const Hero = () => {
     return (
         <section className="min-h-screen pt-40 pb-32 px-6 relative overflow-hidden flex items-center">
             {/* Abstract Background Elements - Greyscale for monochrome theme */}
-            <motion.div style={{ y: y1 }} className="absolute top-20 right-[10%] w-96 h-96 bg-gray-100 dark:bg-gray-800 rounded-full blur-3xl opacity-30 -z-10" />
-            <motion.div style={{ y: y2 }} className="absolute bottom-20 left-[10%] w-72 h-72 bg-gray-50 dark:bg-gray-900 rounded-full blur-3xl opacity-30 -z-10" />
+            <motion.div style={{ y: y1 }} className="absolute top-20 right-[10%] w-96 h-96 bg-gray-100 dark:bg-gray-800 rounded-full blur-3xl opacity-20 -z-10" />
+            <motion.div style={{ y: y2 }} className="absolute bottom-20 left-[10%] w-72 h-72 bg-gray-50 dark:bg-gray-900 rounded-full blur-3xl opacity-20 -z-10" />
 
             {/* Content Section - Centered since image is removed */}
             <div className="w-full max-w-4xl mx-auto flex flex-col items-start justify-center">
@@ -445,27 +469,36 @@ const Hero = () => {
                         transition={{ delay: 1 }}
                         className="flex flex-wrap gap-4"
                     >
-                        <a href="#work" className="bg-black dark:bg-white text-white dark:text-black px-8 py-4 rounded-full font-medium hover:bg-gray-800 dark:hover:bg-gray-200 transition-all flex items-center gap-2 group">
+                        <motion.a
+                            href="#work"
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                            className="bg-black dark:bg-white text-white dark:text-black px-8 py-4 rounded-full font-medium hover:bg-gray-900 dark:hover:bg-gray-100 transition-all flex items-center gap-2 group shadow-xl shadow-black/5 dark:shadow-white/5"
+                        >
                             View Projects
                             <ChevronDown className="group-hover:translate-y-1 transition-transform" size={18} />
-                        </a>
-                        <a
+                        </motion.a>
+                        <motion.a
                             href="/resume.pdf"
                             download
-                            className="border border-gray-200 dark:border-white/20 text-gray-900 dark:text-white px-8 py-4 rounded-full font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-all flex items-center gap-2"
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                            className="border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white px-8 py-4 rounded-full font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-all flex items-center gap-2 backdrop-blur-sm"
                         >
                             Download CV
                             <Download size={18} />
-                        </a>
-                        <a
+                        </motion.a>
+                        <motion.a
                             href="https://calendly.com/suryapranavperumalla/new-meeting"
                             target="_blank"
                             rel="noreferrer"
-                            className="border border-gray-200 dark:border-white/20 text-black dark:text-white px-8 py-4 rounded-full font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-all flex items-center gap-2"
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                            className="border border-gray-200 dark:border-white/10 text-black dark:text-white px-8 py-4 rounded-full font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-all flex items-center gap-2 backdrop-blur-sm"
                         >
                             Book 15-Min Call
                             <ArrowUpRight size={18} />
-                        </a>
+                        </motion.a>
                     </motion.div>
                 </div>
             </div>
@@ -705,15 +738,18 @@ const Projects = () => {
                     </div>
                 </motion.div>
 
-                <div className="space-y-32">
+                <motion.div
+                    variants={ANIMATION_VARIANTS.container}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, margin: "-100px" }}
+                    className="space-y-32"
+                >
                     {PROJECTS.map((project, i) => (
                         <motion.div
                             key={i}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: i * 0.1 }}
-                            className={`bg-white dark:bg-neutral-950 rounded-2xl overflow-hidden group border ${project.isFlagship ? 'border-black dark:border-white shadow-lg' : 'border-gray-200 dark:border-white/10'} hover:shadow-xl transition-all duration-300`}
+                            variants={ANIMATION_VARIANTS.item}
+                            className={`bg-white dark:bg-neutral-950 rounded-2xl overflow-hidden group border ${project.isFlagship ? 'border-black dark:border-white shadow-lg' : 'border-gray-100 dark:border-white/10'} hover:shadow-xl transition-all duration-500`}
                         >
                             <div className="grid md:grid-cols-3 gap-0">
                                 {/* Image Section */}
@@ -816,7 +852,7 @@ const Projects = () => {
                             </div>
                         </motion.div>
                     ))}
-                </div>
+                </motion.div>
             </div>
         </section>
     );
@@ -837,15 +873,18 @@ const Skills = () => {
                     <div className="h-1 w-20 bg-black dark:bg-white rounded-full" />
                 </motion.div>
 
-                <div className="grid md:grid-cols-2 gap-12">
+                <motion.div
+                    variants={ANIMATION_VARIANTS.container}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true }}
+                    className="grid md:grid-cols-2 gap-12"
+                >
                     {Object.entries(SKILLS).map(([category, items], i) => (
                         <motion.div
                             key={i}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: i * 0.1 }}
-                            className="bg-white dark:bg-neutral-950 p-8 rounded-2xl border border-gray-200 dark:border-white/10 hover:border-black dark:hover:border-white transition-colors duration-300"
+                            variants={ANIMATION_VARIANTS.item}
+                            className="bg-white dark:bg-neutral-950 p-8 rounded-2xl border border-gray-100 dark:border-white/10 hover:border-black dark:hover:border-white transition-colors duration-300"
                         >
                             <h3 className="text-xl font-bold mb-6 flex items-center gap-3 tracking-tight text-black dark:text-white">
                                 {i === 0 && <Network className="text-black dark:text-white" size={24} />}
@@ -864,7 +903,7 @@ const Skills = () => {
                             </ul>
                         </motion.div>
                     ))}
-                </div>
+                </motion.div>
             </div>
         </section>
     );
@@ -896,12 +935,19 @@ const TechStack = () => {
                             <h3 className="text-xs font-bold uppercase tracking-widest text-black dark:text-white mb-8">
                                 {group.category}
                             </h3>
-                            <div className="flex flex-wrap justify-center gap-4">
+                            <motion.div
+                                variants={ANIMATION_VARIANTS.container}
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true }}
+                                className="flex flex-wrap justify-center gap-4"
+                            >
                                 {group.items.map((item, j) => (
                                     <motion.div
                                         key={j}
+                                        variants={ANIMATION_VARIANTS.item}
                                         whileHover={{ y: -4 }}
-                                        className="flex items-center gap-2.5 px-5 py-2.5 bg-white dark:bg-neutral-900 border border-gray-200 dark:border-white/10 rounded-full shadow-sm hover:shadow-md hover:border-black dark:hover:border-white transition-all duration-300 cursor-default"
+                                        className="flex items-center gap-2.5 px-5 py-2.5 bg-white dark:bg-neutral-900 border border-gray-100 dark:border-white/10 rounded-full shadow-sm hover:shadow-md hover:border-black dark:hover:border-white transition-all duration-300 cursor-default"
                                     >
                                         <div className="w-5 h-5 relative flex items-center justify-center">
                                             {item.icon ? (
@@ -929,7 +975,7 @@ const TechStack = () => {
                                         </span>
                                     </motion.div>
                                 ))}
-                            </div>
+                            </motion.div>
                         </motion.div>
                     ))}
                 </div>
@@ -954,16 +1000,19 @@ const Blog = () => {
                     <div className="h-1 w-20 bg-black dark:bg-white rounded-full" />
                 </motion.div>
 
-                <div className="grid md:grid-cols-2 gap-12">
+                <motion.div
+                    variants={ANIMATION_VARIANTS.container}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true }}
+                    className="grid md:grid-cols-2 gap-12"
+                >
                     {BLOG_POSTS.map((post, i) => (
                         <motion.div
                             key={i}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: i * 0.2 }}
-                            whileHover={{ y: -5 }}
-                            className="bg-white dark:bg-neutral-950 p-8 rounded-2xl border border-gray-200 dark:border-white/10 shadow-sm hover:shadow-lg transition-all duration-300 group"
+                            variants={ANIMATION_VARIANTS.item}
+                            whileHover={{ y: -4 }}
+                            className="bg-white dark:bg-neutral-950 p-8 rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm hover:shadow-lg transition-all duration-300 group"
                         >
                             <div className="flex items-center justify-between mb-4">
                                 {/* Changed pill from blue to gray/black */}
@@ -991,7 +1040,7 @@ const Blog = () => {
                             </a>
                         </motion.div>
                     ))}
-                </div>
+                </motion.div>
             </div>
         </section>
     );
