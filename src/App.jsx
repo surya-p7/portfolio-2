@@ -172,13 +172,9 @@ const BLOG_POSTS = [
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [isDark, setIsDark] = useState(false);
-    const navItems = ['Why Me', 'Experience', 'Work', 'Blog', 'Contact'];
+    const navItems = ['Why Me', 'Experience', 'Work', 'Education', 'Blog', 'Contact'];
 
-    useEffect(() => {
-        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            setIsDark(true);
-        }
-    }, []);
+
 
     useEffect(() => {
         if (isDark) {
@@ -314,6 +310,7 @@ const Navbar = () => {
                         { name: 'Why Me', icon: <User size={20} />, href: '#whyme' },
                         { name: 'Work', icon: <Code size={20} />, href: '#work' },
                         { name: 'Exp', icon: <Briefcase size={20} />, href: '#experience' },
+                        { name: 'Edu', icon: <GraduationCap size={20} />, href: '#education' },
                         { name: 'Blog', icon: <BookOpen size={20} />, href: '#blog' },
                         { name: 'Contact', icon: <Mail size={20} />, href: '#contact' }
                     ].map((item) => (
@@ -530,7 +527,7 @@ const ValueProp = () => {
 
 const Education = () => {
     return (
-        <section className="py-24 px-6 bg-white dark:bg-black border-b border-gray-100 dark:border-gray-800">
+        <section id="education" className="py-24 px-6 bg-white dark:bg-black border-b border-gray-100 dark:border-gray-800">
             <div className="max-w-6xl mx-auto">
                 {/* Changed background from blue-50 to white, changed border to gray-200 */}
                 <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 p-8 bg-white dark:bg-neutral-950 rounded-2xl border border-gray-200 dark:border-white/10 shadow-sm">
