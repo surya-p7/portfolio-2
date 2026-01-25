@@ -233,7 +233,7 @@ const Navbar = () => {
     return (
         <>
             {/* Top Navbar */}
-            <nav className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${isOpen ? '!bg-black' : 'bg-white/95 dark:bg-black/95 backdrop-blur-md'}`}>
+            <nav className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${isOpen ? 'bg-white dark:bg-black' : 'bg-white/95 dark:bg-black/95 backdrop-blur-md'}`}>
                 <div className="max-w-6xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
                     {/* Brand with Photo */}
                     <motion.a
@@ -251,9 +251,9 @@ const Navbar = () => {
                             }}
                         />
                         <div>
-                            <p className={`font-bold text-gray-900 dark:text-white text-sm leading-tight ${isOpen ? '!text-white' : ''}`}>{PERSONAL_DETAILS.name}</p>
+                            <p className="font-bold text-gray-900 dark:text-white text-sm leading-tight">{PERSONAL_DETAILS.name}</p>
                             <div className="flex items-center gap-1.5">
-                                <span className={`text-xs text-gray-500 dark:text-gray-400 ${isOpen ? '!text-gray-400' : ''}`}>AI Engineer</span>
+                                <span className="text-xs text-gray-500 dark:text-gray-400">AI Engineer</span>
                                 <span className="flex items-center gap-1 text-xs text-green-600 dark:text-green-400 font-medium">
                                     <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
                                     Open to work
@@ -288,7 +288,7 @@ const Navbar = () => {
                     <div className="flex items-center gap-2 md:hidden">
                         <button
                             onClick={toggleTheme}
-                            className={`p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors ${isOpen ? '!text-white !hover:bg-gray-800' : ''}`}
+                            className="p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                             aria-label="Toggle theme"
                         >
                             {isDark ? <Sun size={20} /> : <Moon size={20} />}
@@ -303,15 +303,15 @@ const Navbar = () => {
                             <div className="w-6 flex flex-col gap-1.5">
                                 <motion.span
                                     animate={{ rotate: isOpen ? 45 : 0, y: isOpen ? 8 : 0 }}
-                                    className={`block h-0.5 w-6 rounded-full origin-center ${isOpen ? '!bg-white' : 'bg-black dark:bg-white'}`}
+                                    className="block h-0.5 w-6 rounded-full origin-center bg-black dark:bg-white"
                                 />
                                 <motion.span
                                     animate={{ opacity: isOpen ? 0 : 1 }}
-                                    className={`block h-0.5 w-6 rounded-full ${isOpen ? '!bg-white' : 'bg-black dark:bg-white'}`}
+                                    className="block h-0.5 w-6 rounded-full bg-black dark:bg-white"
                                 />
                                 <motion.span
                                     animate={{ rotate: isOpen ? -45 : 0, y: isOpen ? -8 : 0 }}
-                                    className={`block h-0.5 w-6 rounded-full origin-center ${isOpen ? '!bg-white' : 'bg-black dark:bg-white'}`}
+                                    className="block h-0.5 w-6 rounded-full origin-center bg-black dark:bg-white"
                                 />
                             </div>
                         </button>
@@ -325,7 +325,7 @@ const Navbar = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: 20 }}
-                            className="md:hidden fixed inset-0 top-16 z-40 bg-black flex flex-col items-center justify-center gap-8"
+                            className="md:hidden fixed inset-0 top-16 z-40 bg-white dark:bg-black flex flex-col items-center justify-center gap-8"
                         >
                             {navItems.map((item, i) => (
                                 <motion.a
@@ -335,7 +335,7 @@ const Navbar = () => {
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: i * 0.05 + 0.1 }}
                                     onClick={() => setIsOpen(false)}
-                                    className="text-3xl font-medium text-white hover:text-gray-300 transition-colors"
+                                    className="text-3xl font-medium text-gray-900 dark:text-white hover:text-gray-500 dark:hover:text-gray-300 transition-colors"
                                 >
                                     {item}
                                 </motion.a>
