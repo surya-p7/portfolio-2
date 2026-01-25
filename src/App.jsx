@@ -569,7 +569,7 @@ const ValueProp = () => {
 
 const Education = () => {
     return (
-        <section id="education" className="py-24 px-6 bg-white dark:bg-black border-b border-gray-100 dark:border-gray-800">
+        <section id="education" className="py-24 px-6 bg-white dark:bg-black">
             <div className="max-w-6xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0 }}
@@ -825,7 +825,7 @@ const Projects = () => {
 
 const Skills = () => {
     return (
-        <section className="py-32 px-6 border-b border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-black">
+        <section className="py-32 px-6 bg-gray-50/50 dark:bg-black">
             <div className="max-w-6xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0 }}
@@ -872,7 +872,7 @@ const Skills = () => {
 
 const TechStack = () => {
     return (
-        <section className="py-32 px-6 bg-white dark:bg-black border-b border-gray-100 dark:border-gray-800">
+        <section className="py-32 px-6 bg-white dark:bg-black">
             <div className="max-w-6xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0 }}
@@ -1007,9 +1007,6 @@ const Footer = () => (
             >
                 Let's build reliable AI.
             </motion.h2>
-            <p className="text-gray-500 mb-12 max-w-xl mx-auto">
-                Currently available for opportunities. If you're looking for someone who treats GenAI like production software, let's connect.
-            </p>
 
             <div className="flex justify-center gap-6 mb-12">
                 <a href={PERSONAL_DETAILS.github} target="_blank" rel="noreferrer" className="p-4 bg-gray-50 dark:bg-gray-900 rounded-full hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black text-black dark:text-white transition-all duration-300">
