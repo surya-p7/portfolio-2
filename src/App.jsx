@@ -181,7 +181,7 @@ const TECH_STACK_GROUPS = [
     {
         category: "AI & GenAI",
         items: [
-            { name: "OpenAI", slug: "openai" },
+            { name: "OpenAI", img: "/openai.png" },
             { name: "LangChain", slug: "langchain" },
             { name: "Ollama", slug: "ollama" },
             { name: "CrewAI", slug: "crewai" }, // might not have icon, fallback needed
@@ -205,7 +205,7 @@ const TECH_STACK_GROUPS = [
             { name: "VS Code", slug: "visual-studio-code" },
             { name: "Figma", slug: "figma" },
             { name: "Notion", slug: "notion" },
-            { name: "Antigravity", img: "/logo.png" }
+            { name: "Antigravity", img: "/antigravity.jfif" }
         ]
     }
 ];
