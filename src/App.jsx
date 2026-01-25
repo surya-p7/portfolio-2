@@ -882,7 +882,6 @@ const TechStack = () => {
                 >
                     <h2 className="text-4xl font-bold mb-4 tracking-tighter dark:text-white">Tech Stack</h2>
                     <div className="h-1 w-20 bg-black dark:bg-white rounded-full" />
-                    <p className="mt-4 text-gray-500 dark:text-gray-400">Production-ready tools I use end-to-end</p>
                 </motion.div>
 
                 <div className="space-y-16">
@@ -894,7 +893,7 @@ const TechStack = () => {
                             viewport={{ once: true }}
                             transition={{ delay: i * 0.1 }}
                         >
-                            <h3 className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-600 mb-8">
+                            <h3 className="text-xs font-bold uppercase tracking-widest text-black dark:text-white mb-8">
                                 {group.category}
                             </h3>
                             <div className="flex flex-wrap justify-center gap-4">
