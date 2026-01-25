@@ -202,10 +202,11 @@ const TECH_STACK_GROUPS = [
         items: [
             { name: "Git", slug: "git" },
             { name: "GitHub", slug: "github" },
-            { name: "VS Code", slug: "visual-studio-code" },
+            { name: "VS Code", img: "/vscode.jfif" },
             { name: "Figma", slug: "figma" },
             { name: "Notion", slug: "notion" },
-            { name: "Antigravity", img: "/antigravity.jfif" }
+            { name: "Antigravity", img: "/antigravity.jfif" },
+            { name: "CodeRabbit", img: "/coderabbit.jfif" }
         ]
     }
 ];
@@ -500,7 +501,7 @@ const ValueProp = () => {
                         {/* Force Multiplier Visual */}
                         {/* Force Multiplier Visual */}
                         <div className="py-8">
-                            <div className="flex flex-wrap items-center gap-4 mb-3">
+                            <div className="flex flex-nowrap items-center justify-start md:justify-start gap-2 md:gap-4 mb-3 overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
                                 <div className="flex flex-col items-center gap-2">
                                     <div className="p-4 bg-gray-100 dark:bg-neutral-900 rounded-full border border-gray-200 dark:border-white/10">
                                         <User size={24} className="text-black dark:text-white" />
