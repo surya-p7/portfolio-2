@@ -54,6 +54,20 @@ const EXPERIENCE = [
             "Delivered React dashboards visualizing AI insights for 15+ enterprise stakeholders."
         ],
         tech: ["IBM Granite", "LangChain", "FAISS", "Node.js", "React"]
+    },
+    {
+        company: "Aara Learn",
+        role: "AI Intern",
+        period: "Nov 2024 – April 2025",
+        logo: "/aaralearn_logo.jfif",
+        linkedIn: "#",
+        description: "(Early-stage AI learning platform)",
+        achievements: [
+            "Built beginner-level chat agents to understand LLM prompting, conversation flow, and basic agent behavior.",
+            "Worked on foundational GenAI concepts including prompt design, API-based LLM usage, and simple chatbot workflows.",
+            "Gained hands-on exposure to deploying and testing early AI prototypes in a learning-focused environment."
+        ],
+        tech: ["Python", "OpenAI APIs", "Prompt Engineering", "Chatbots"]
     }
 ];
 
