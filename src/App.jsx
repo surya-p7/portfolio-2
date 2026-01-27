@@ -493,8 +493,8 @@ const Hero = () => {
                             <ChevronDown className="group-hover:translate-y-1 transition-transform" size={18} />
                         </motion.a>
                         <motion.a
-                            href="/resume.pdf"
-                            download
+                            href="/SURYAPRANAV_AIML.pdf"
+                            download="SURYAPRANAV_AIML.pdf"
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
                             className="border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white px-8 py-4 rounded-full font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-all flex items-center gap-2 backdrop-blur-sm"
