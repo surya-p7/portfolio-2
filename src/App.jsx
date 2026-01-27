@@ -252,7 +252,7 @@ const ANIMATION_VARIANTS = {
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [isDark, setIsDark] = useState(false);
-    const navItems = ['Why Me', 'Experience', 'Work', 'Education', 'Blog', 'Contact'];
+    const navItems = ['Why Me', 'Work', 'Experience', 'Education', 'Blog', 'Contact'];
 
 
 
